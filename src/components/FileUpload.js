@@ -606,14 +606,6 @@ const FileUpload = ({ onOCRComplete }) => {
                   <RotateCcw size={16} />
                   Clear All
                 </button>
-                <button
-                  onClick={simulateOCRWithTable}
-                  className="clear-btn btn btn--ghost"
-                  title="Simulate Table OCR"
-                >
-                  <FileText size={16} />
-                  Simulate OCR
-                </button>
               </div>
 
               <div className="language-display">
