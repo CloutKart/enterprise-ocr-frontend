@@ -1,0 +1,170 @@
+/* ============================================================
+   CRT PRIMITIVES — reusable .crt-* classes + all @keyframes.
+
+   GLOW POLICY (enforced in review):
+   .crt-glow / .crt-glow-box are permitted on --ck-phos text,
+   headings >= --ck-fs-lg, the boot sequence, the caret, and
+   active-state borders. They are FORBIDDEN on --ck-text /
+   --ck-text-dim body copy, and categorically forbidden inside
+   .pr-text-box (the OCR output). Glow smears the counters of
+   e/a/8 at 13px, and OCR output is this app's entire product.
+   ============================================================ */
+
+/* ---- Scanline overlay ------------------------------------------------- */
+.crt-scanlines {
+  position: fixed;
+  inset: 0;
+  z-index: var(--ck-z-crt);
+  pointer-events: none;
+  opacity: var(--ck-scanline-opacity);
+  background-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, var(--ck-scanline-alpha)) 0 50%,
+    transparent 50% 100%
+  );
+  background-size: 100% var(--ck-scanline-pitch);
+  animation: ck-roll 9s linear infinite;
+}
+
+@keyframes ck-roll {
+  from { background-position: 0 0; }
+  to   { background-position: 0 var(--ck-scanline-pitch); }
+}
+
+@media (forced-colors: active) {
+  .crt-scanlines { display: none; }
+}
+
+/* ---- Phosphor glow ------------------------------------------------------ */
+.crt-glow { text-shadow: var(--ck-glow-text); }
+.crt-glow-box { box-shadow: var(--ck-glow-box); }
+
+@media (forced-colors: active) {
+  .crt-glow, .crt-glow-box { text-shadow: none; box-shadow: none; }
+}
+
+/* ---- Diagonal hatch marker ----------------------------------------------- */
+.crt-hatch {
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--ck-text-ghost) 0 1px,
+    transparent 1px var(--ck-hatch-gap)
+  );
+}
+.crt-hatch--phos {
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--ck-phos-dim) 0 1px,
+    transparent 1px var(--ck-hatch-gap)
+  );
+}
+.crt-hatch-rule {
+  height: 6px;
+  border-block: 1px solid var(--ck-line);
+}
+
+@media (forced-colors: active) {
+  .crt-hatch, .crt-hatch--phos { display: none; }
+}
+
+/* ---- Corner brackets ------------------------------------------------------- */
+.crt-brackets {
+  position: relative;
+  --_c: var(--ck-line-active);
+  --_b: var(--ck-bracket);
+  background-repeat: no-repeat;
+  background-image:
+    linear-gradient(var(--_c) 0 0), linear-gradient(var(--_c) 0 0),
+    linear-gradient(var(--_c) 0 0), linear-gradient(var(--_c) 0 0),
+    linear-gradient(var(--_c) 0 0), linear-gradient(var(--_c) 0 0),
+    linear-gradient(var(--_c) 0 0), linear-gradient(var(--_c) 0 0);
+  background-size:
+    var(--_b) 1px, 1px var(--_b),
+    var(--_b) 1px, 1px var(--_b),
+    var(--_b) 1px, 1px var(--_b),
+    var(--_b) 1px, 1px var(--_b);
+  background-position:
+    0 0,       0 0,
+    100% 0,    100% 0,
+    0 100%,    0 100%,
+    100% 100%, 100% 100%;
+}
+.crt-brackets--phos { --_c: var(--ck-phos); }
+
+@media (forced-colors: active) {
+  .crt-brackets {
+    background-image: none;
+    border: 1px solid CanvasText;
+  }
+}
+
+/* ---- Rotated vertical edge label -------------------------------------------- */
+.crt-edge-label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: var(--ck-fs-micro);
+  letter-spacing: var(--ck-track-micro);
+  text-transform: uppercase;
+  color: var(--ck-text-mute);
+  white-space: nowrap;
+  user-select: none;
+  padding-block: var(--ck-sp-2);
+}
+
+/* ---- Blinking block cursor --------------------------------------------------- */
+.crt-caret::after {
+  content: "";
+  display: inline-block;
+  inline-size: 0.6em;
+  block-size: 1.05em;
+  margin-inline-start: 2px;
+  vertical-align: text-bottom;
+  background: var(--ck-phos);
+  box-shadow: var(--ck-glow-box);
+  animation: ck-blink 1.06s var(--ck-ease) infinite;
+}
+@keyframes ck-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+/* ---- ASCII progress bar (see src/components/CrtProgress.js) ------------------ */
+.crt-progress {
+  display: flex;
+  align-items: center;
+  gap: var(--ck-sp-3);
+  font-size: var(--ck-fs-sm);
+  color: var(--ck-text-dim);
+}
+.crt-progress__track {
+  font-family: var(--ck-font);
+  letter-spacing: 0.06em;
+  white-space: pre;
+  color: var(--ck-text-ghost);
+  position: relative;
+  line-height: 1;
+}
+.crt-progress__fill {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  white-space: pre;
+  color: var(--ck-phos);
+  text-shadow: var(--ck-glow-text);
+  inline-size: calc(var(--ck-progress, 0) * 1%);
+  transition: inline-size var(--ck-dur) linear;
+}
+.crt-progress__pct {
+  min-inline-size: 4ch;
+  text-align: right;
+  color: var(--ck-text);
+}
+
+/* ---- Generic hidden-but-selectable utility (used by the copy fallback) ------- */
+.crt-offscreen {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+}
+
+/* ---- Status glyphs ------------------------------------------------------------ */
+.crt-status-ok { color: var(--ck-ok); }
+.crt-status-warn { color: var(--ck-warn); }
+.crt-status-err { color: var(--ck-err); }

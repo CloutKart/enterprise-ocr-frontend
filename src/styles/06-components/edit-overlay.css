@@ -1,0 +1,218 @@
+/* ============================================================
+   EDIT MODE OVERLAY — PageResult's fullscreen ReactDOM.createPortal.
+   Mounts to document.body, outside .app-wrapper, so every value
+   here must come from :root tokens (never scoped to .app-wrapper)
+   or the portal silently loses the theme.
+   z-index is var(--ck-z-modal) = 900, below --ck-z-crt (9999) so
+   scanlines correctly render above the fullscreen editor.
+   ============================================================ */
+
+.pr-edit {
+  position: fixed;
+  inset: 0;
+  z-index: var(--ck-z-modal);
+  background: var(--ck-bg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.pr-edit-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--ck-sp-3) var(--ck-sp-6);
+  border-bottom: 1px solid var(--ck-line);
+  background: var(--ck-bg);
+  flex-shrink: 0;
+}
+
+.pr-edit-head-info {
+  display: flex;
+  align-items: center;
+  gap: var(--ck-sp-3);
+}
+
+.pr-edit-head-info h4 {
+  font-size: var(--ck-fs-md);
+  color: var(--ck-text);
+}
+
+.pr-edit-file {
+  font-size: var(--ck-fs-xs);
+  color: var(--ck-text-mute);
+}
+
+.pr-edit-badge {
+  font-size: var(--ck-fs-xs);
+  font-weight: var(--ck-fw-med);
+  text-transform: uppercase;
+  letter-spacing: var(--ck-track-micro);
+  padding: 3px var(--ck-sp-2);
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--ck-line-strong) 0 1px,
+    transparent 1px var(--ck-hatch-gap)
+  );
+  border: 1px solid var(--ck-line-ui);
+  color: var(--ck-text);
+}
+
+.pr-edit-actions {
+  display: flex;
+  gap: var(--ck-sp-2);
+  align-items: center;
+}
+
+.pr-edit-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  flex: 1;
+  overflow: hidden;
+}
+
+@media (max-width: 900px) {
+  .pr-edit-body { grid-template-columns: 1fr; }
+}
+
+.pr-pane {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-right: 1px solid var(--ck-line);
+}
+.pr-pane:last-child {
+  border-right: none;
+}
+
+.pr-pane-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--ck-sp-2) var(--ck-sp-4);
+  background: var(--ck-bg-raised);
+  border-bottom: 1px solid var(--ck-line);
+  flex-shrink: 0;
+  font-size: var(--ck-fs-sm);
+  font-weight: var(--ck-fw-med);
+  color: var(--ck-text);
+}
+
+.pr-zoom {
+  display: flex;
+  align-items: center;
+  gap: var(--ck-sp-2);
+}
+
+.pr-zoom-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--ck-line-ui);
+  background: var(--ck-bg);
+  color: var(--ck-text);
+  cursor: pointer;
+  transition: border-color var(--ck-dur);
+}
+.pr-zoom-btn:hover {
+  border-color: var(--ck-phos);
+}
+
+.pr-zoom-val {
+  font-size: var(--ck-fs-sm);
+  font-weight: var(--ck-fw-med);
+  color: var(--ck-text);
+  min-width: 48px;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.pr-zoom-hint {
+  font-size: var(--ck-fs-xs);
+  color: var(--ck-text-mute);
+  margin-left: var(--ck-sp-1);
+}
+
+.pr-canvas {
+  flex: 1;
+  overflow: auto;
+  background: var(--ck-bg);
+  user-select: none;
+  cursor: default;
+}
+.pr-canvas.is-zoomed {
+  cursor: grab;
+}
+.pr-canvas.is-zoomed.is-panning {
+  cursor: grabbing;
+}
+
+.pr-canvas img {
+  transform-origin: top left;
+  transform: scale(var(--pr-zoom, 1));
+  display: block;
+  width: 100%;
+}
+.pr-canvas.is-panning img {
+  transition: none;
+}
+.pr-canvas:not(.is-panning) img {
+  transition: transform var(--ck-dur-slow) var(--ck-ease-smooth);
+}
+
+.pr-noprev {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--ck-text-mute);
+}
+.pr-noprev-inner {
+  text-align: center;
+}
+.pr-noprev-glyph {
+  font-family: var(--ck-font);
+  font-size: var(--ck-fs-2xl);
+  color: var(--ck-text-ghost);
+  margin-bottom: var(--ck-sp-2);
+}
+.pr-noprev-glyph::before {
+  content: "[ ]";
+}
+
+.pr-stats {
+  font-size: var(--ck-fs-xs);
+  color: var(--ck-text-mute);
+}
+
+.pr-editor-shell {
+  flex: 1;
+  padding: var(--ck-sp-4);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.pr-editor {
+  width: 100%;
+  flex: 1;
+  overflow: auto;
+  padding: var(--ck-sp-5);
+  border: 1px solid var(--ck-line);
+  outline: none;
+  background: transparent;
+  font-family: var(--ck-font);
+  font-size: var(--ck-fs-read);
+  line-height: var(--ck-lh-read);
+  color: var(--ck-text);
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  text-align: left;
+}
+
+.pr-editor:focus-visible {
+  border-color: var(--ck-phos);
+}

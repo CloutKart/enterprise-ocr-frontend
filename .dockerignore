@@ -1,0 +1,9 @@
+node_modules
+build
+_attic
+.venv
+.git
+.env
+.env.local
+*.log
+README.md

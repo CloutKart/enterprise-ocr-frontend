@@ -1,0 +1,290 @@
+/* ============================================================
+   WORKFLOW RAIL — vertical pipeline stepper, sidebar-only.
+   Stays vertical per design decision (not promoted to canvas).
+   ============================================================ */
+
+.workflow-rail {
+  display: flex;
+  gap: var(--ck-sp-2);
+}
+
+.workflow-visualization {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ck-sp-2);
+  flex: 1;
+  min-width: 0;
+}
+
+.workflow-node-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.workflow-node {
+  width: 100%;
+  background-color: var(--ck-bg-panel);
+  border: 1px solid var(--ck-line);
+  padding: var(--ck-sp-3) var(--ck-sp-4);
+  display: flex;
+  align-items: center;
+  gap: var(--ck-sp-4);
+  position: relative;
+  transition: border-color var(--ck-dur), box-shadow var(--ck-dur);
+  z-index: 2;
+}
+
+.workflow-node::before,
+.workflow-node::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  background-color: var(--ck-bg-panel);
+  border: 1px solid var(--ck-line);
+  border-radius: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  transition: border-color var(--ck-dur);
+}
+.workflow-node::before {
+  top: -4px;
+}
+.workflow-node::after {
+  bottom: -4px;
+}
+
+.workflow-node:hover {
+  border-color: var(--ck-line-active);
+}
+.workflow-node:hover::before,
+.workflow-node:hover::after {
+  border-color: var(--ck-line-active);
+}
+
+.workflow-node.active {
+  border-color: var(--ck-phos);
+  box-shadow: var(--ck-glow-box);
+}
+.workflow-node.active::before,
+.workflow-node.active::after {
+  border-color: var(--ck-phos);
+}
+
+.workflow-node.completed {
+  border-color: var(--ck-line-active);
+}
+.workflow-node.completed::before,
+.workflow-node.completed::after {
+  border-color: var(--ck-line-active);
+}
+.workflow-node.completed .node-icon-wrapper {
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--ck-text-ghost) 0 1px,
+    transparent 1px var(--ck-hatch-gap)
+  );
+}
+
+.node-icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  background-color: var(--ck-bg-inset);
+  border: 1px solid var(--ck-line);
+  color: var(--ck-text-mute);
+}
+.workflow-node.active .node-icon-wrapper,
+.workflow-node.completed .node-icon-wrapper {
+  color: var(--ck-phos);
+}
+
+.node-content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.node-title {
+  font-size: var(--ck-fs-xs);
+  font-weight: var(--ck-fw-med);
+  text-transform: uppercase;
+  letter-spacing: var(--ck-track-micro);
+  color: var(--ck-text);
+  margin-bottom: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.node-subtitle {
+  font-size: var(--ck-fs-xs);
+  color: var(--ck-text-mute);
+}
+
+.workflow-connector {
+  width: 0px;
+  height: 20px;
+  border-left: 1px dashed var(--ck-line);
+  position: relative;
+  z-index: 1;
+  transition: border-color var(--ck-dur);
+}
+
+.workflow-connector.active {
+  border-color: var(--ck-phos);
+}
+
+.workflow-connector.completed {
+  border-color: var(--ck-line-active);
+}
+
+/* Split & Merge Workflow Styles */
+
+.workflow-split {
+  display: flex;
+  gap: var(--ck-sp-2);
+  width: 100%;
+  position: relative;
+}
+
+.workflow-branch {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Make branched boxes slightly smaller */
+.workflow-branch .workflow-node {
+  padding: var(--ck-sp-2) var(--ck-sp-3);
+}
+
+.workflow-branch .node-title {
+  font-size: var(--ck-fs-sm);
+}
+
+.workflow-branch .node-subtitle {
+  font-size: 10px;
+}
+
+.workflow-branch .node-icon-wrapper svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Horizontal line spanning centers */
+.workflow-split::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--ck-sp-2) * -1); /* vertical gap is still sp-2 */
+  left: calc(25% - var(--ck-sp-2) / 4);
+  right: calc(25% - var(--ck-sp-2) / 4);
+  border-top: 1px dashed var(--ck-line);
+  transition: border-color var(--ck-dur);
+}
+
+/* Vertical drops into branches */
+.workflow-split::after {
+  content: '';
+  position: absolute;
+  top: calc(var(--ck-sp-2) * -1);
+  left: calc(25% - var(--ck-sp-2) / 4);
+  width: calc(50% + var(--ck-sp-2) / 2);
+  height: var(--ck-sp-2);
+  border-left: 1px dashed var(--ck-line);
+  border-right: 1px dashed var(--ck-line);
+  transition: border-color var(--ck-dur);
+  pointer-events: none;
+}
+
+.workflow-merge-connector {
+  position: relative;
+  width: 100%;
+  height: 20px;
+}
+
+/* U-bracket connecting branches */
+.workflow-merge-connector::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--ck-sp-2) * -1);
+  left: calc(25% - var(--ck-sp-2) / 4);
+  width: calc(50% + var(--ck-sp-2) / 2);
+  height: var(--ck-sp-2);
+  border-left: 1px dashed var(--ck-line);
+  border-right: 1px dashed var(--ck-line);
+  border-bottom: 1px dashed var(--ck-line);
+  transition: border-color var(--ck-dur);
+}
+
+/* Central drop to Logic Output */
+.workflow-merge-connector::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 100%;
+  border-left: 1px dashed var(--ck-line);
+  transition: border-color var(--ck-dur);
+}
+
+/* Active states */
+.workflow-split.active::before,
+.workflow-split.active::after,
+.workflow-merge-connector.active::before,
+.workflow-merge-connector.active::after {
+  border-color: var(--ck-phos);
+}
+
+/* Completed states */
+.workflow-split.completed::before,
+.workflow-split.completed::after,
+.workflow-merge-connector.completed::before,
+.workflow-merge-connector.completed::after {
+  border-color: var(--ck-line-active);
+}
+
+/* Green glow for TATR branch ONLY when processing */
+.tatr-branch.is-processing .workflow-node {
+  border-color: rgba(60, 255, 60, 0.4);
+  box-shadow: 0 0 6px 1px rgba(60, 255, 60, 0.15), inset 0 0 4px 0 rgba(60, 255, 60, 0.05);
+  animation: tatrPulse 2.5s infinite alternate ease-in-out;
+}
+
+.tatr-branch.is-processing .node-title,
+.tatr-branch.is-processing .node-subtitle,
+.tatr-branch.is-processing .node-icon-wrapper {
+  color: #3cff3c;
+  text-shadow: 0 0 4px rgba(60, 255, 60, 0.3);
+}
+
+@keyframes tatrPulse {
+  0% { box-shadow: 0 0 4px 0 rgba(60, 255, 60, 0.1), inset 0 0 2px 0 rgba(60, 255, 60, 0.02); }
+  100% { box-shadow: 0 0 8px 1px rgba(60, 255, 60, 0.2), inset 0 0 6px 1px rgba(60, 255, 60, 0.08); }
+}
+
+/* Horizontal connection between VLM and TATR */
+.tatr-branch {
+  position: relative;
+}
+
+.tatr-branch::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: calc(var(--ck-sp-2) * -1);
+  width: var(--ck-sp-2);
+  border-top: 1px dashed var(--ck-line);
+  z-index: 1;
+  transition: border-color var(--ck-dur), box-shadow var(--ck-dur);
+}
+
+.tatr-branch.is-processing::before {
+  border-top: 1px dashed rgba(60, 255, 60, 0.5);
+  box-shadow: 0 -1px 3px rgba(60, 255, 60, 0.2);
+}

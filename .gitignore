@@ -11,6 +11,9 @@
 # production
 /build
 
+# scratch / quarantined debris — see _attic/README for provenance
+/_attic
+
 # misc
 .DS_Store
 .env.local

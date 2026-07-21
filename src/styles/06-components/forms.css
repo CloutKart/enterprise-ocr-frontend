@@ -1,0 +1,165 @@
+/* ============================================================
+   FORMS — inputs, custom switch, dropzone.
+   Every interactive border uses --ck-line-ui (3.4:1) per WCAG 1.4.11.
+   ============================================================ */
+
+/* ---- Text inputs ------------------------------------------------------- */
+.language-display {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ck-sp-2);
+  background: transparent;
+  border: 1px solid var(--ck-line);
+  padding: var(--ck-sp-3);
+  margin-bottom: var(--ck-sp-3);
+}
+
+.language-display label {
+  font-size: var(--ck-fs-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--ck-track-micro);
+  color: var(--ck-text-mute);
+}
+
+.language-display .language-value {
+  color: var(--ck-text-dim);
+  font-size: var(--ck-fs-sm);
+}
+
+.page-selection-input {
+  width: 100%;
+  background: var(--ck-bg-inset);
+  border: 1px solid var(--ck-line-ui);
+  color: var(--ck-text);
+  font-family: var(--ck-font);
+  font-size: var(--ck-fs-sm);
+  padding: var(--ck-sp-1) var(--ck-sp-2);
+}
+.page-selection-input::placeholder {
+  color: var(--ck-text-ghost);
+}
+.page-selection-input:focus-visible {
+  border-color: var(--ck-phos);
+}
+
+/* ---- Custom toggle switch ------------------------------------------------ */
+.custom-switch-label {
+  display: flex;
+  align-items: center;
+  gap: var(--ck-sp-3);
+  cursor: pointer;
+}
+
+.toggle-text {
+  font-size: var(--ck-fs-sm);
+  color: var(--ck-text-dim);
+}
+
+.custom-switch {
+  position: relative;
+  width: 36px;
+  height: 18px;
+  appearance: none;
+  background-color: var(--ck-bg-inset);
+  border: 1px solid var(--ck-line-ui);
+  outline: none;
+  cursor: pointer;
+  transition: background-color var(--ck-dur) var(--ck-ease-smooth);
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.custom-switch:checked {
+  background-color: var(--ck-bg-invert);
+  border-color: var(--ck-bg-invert);
+}
+
+.custom-switch::after {
+  content: '';
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  width: 14px;
+  height: 14px;
+  background-color: var(--ck-text-mute);
+  transition: transform var(--ck-dur) var(--ck-ease-smooth), background-color var(--ck-dur);
+}
+
+.custom-switch:checked::after {
+  background-color: var(--ck-fg-invert);
+  transform: translateX(18px);
+}
+
+.custom-switch:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  accent-color: var(--ck-phos);
+}
+
+/* ---- Dropzone -------------------------------------------------------------- */
+.modern-dropzone {
+  border: 1px dashed var(--ck-line-ui);
+  background: transparent;
+  padding: var(--ck-sp-6) var(--ck-sp-4);
+  text-align: center;
+  transition: border-color var(--ck-dur), background var(--ck-dur);
+}
+
+.modern-dropzone:hover {
+  border-color: var(--ck-phos);
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--ck-line) 0 1px,
+    transparent 1px var(--ck-hatch-gap)
+  );
+}
+
+.dropzone-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--ck-sp-2);
+}
+
+.dropzone-content h3 {
+  font-size: var(--ck-fs-base);
+  font-weight: var(--ck-fw-med);
+  color: var(--ck-text);
+}
+
+.dropzone-content p {
+  font-size: var(--ck-fs-xs);
+  color: var(--ck-text-ghost);
+  margin: 0;
+}
+
+.dropzone-content small {
+  font-size: var(--ck-fs-xs);
+  color: var(--ck-text-mute);
+}
+
+.upload-icon {
+  color: var(--ck-text-mute);
+}
+
+.file-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ck-sp-2);
+  background: var(--ck-bg-invert);
+  color: var(--ck-fg-invert);
+  font-weight: var(--ck-fw-bold);
+  font-size: var(--ck-fs-sm);
+  padding: var(--ck-sp-2) var(--ck-sp-5);
+  cursor: pointer;
+  transition: background var(--ck-dur), transform var(--ck-dur);
+}
+.file-button:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+}

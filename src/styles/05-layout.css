@@ -1,0 +1,224 @@
+/* ============================================================
+   LAYOUT — app shell, sidebar frame, main frame, header, hero.
+   Replaces App.css in full. No !important anywhere in this file.
+   ============================================================ */
+
+.app-wrapper {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  background-color: transparent; /* body grid shows through */
+}
+
+/* ---- Sidebar shell -------------------------------------------------------- */
+.app-sidebar {
+  width: var(--ck-sidebar-w);
+  flex-shrink: 0;
+  background-color: var(--ck-bg-raised);
+  border-right: 1px solid var(--ck-line);
+  display: flex;
+  flex-direction: column;
+  padding: var(--ck-sp-6);
+  overflow-y: auto;
+  z-index: var(--ck-z-sidebar);
+}
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--ck-sp-3);
+  margin-bottom: var(--ck-sp-8);
+}
+
+.sidebar-logo span {
+  font-weight: var(--ck-fw-bold);
+  font-size: var(--ck-fs-lg);
+  letter-spacing: var(--ck-track-head);
+  color: var(--ck-text);
+}
+
+.sidebar-section-title {
+  font-size: var(--ck-fs-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--ck-track-micro);
+  color: var(--ck-text-mute);
+  margin-bottom: var(--ck-sp-4);
+  margin-top: var(--ck-sp-8);
+}
+
+/* ---- Main content area ----------------------------------------------------- */
+.app-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.app-header {
+  height: var(--ck-header-h);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--ck-sp-10);
+  background: transparent;
+  border-bottom: 1px solid var(--ck-line);
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--ck-sp-2);
+  color: var(--ck-text-mute);
+  font-size: var(--ck-fs-xs);
+  letter-spacing: var(--ck-track-micro);
+  text-transform: uppercase;
+}
+
+.header-nav-item::before {
+  content: "\2588"; /* solid block */
+  display: inline-block;
+  margin-right: var(--ck-sp-2);
+  color: var(--ck-phos);
+  font-size: 0.7em;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--ck-sp-4);
+}
+
+/* ---- Canvas / hero ----------------------------------------------------------- */
+.canvas-container {
+  padding: var(--ck-sp-10) 0 0 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* ---- System Stats (CRT overlay, drops from header) -------------------------- */
+.system-stats {
+  position: absolute;
+  top: 0;
+  right: var(--ck-sp-6);
+  z-index: 10;
+  font-family: var(--ck-font-mono);
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--ck-text-mute);
+  border: 1px dashed var(--ck-line);
+  border-top: none;
+  padding: var(--ck-sp-4) var(--ck-sp-6);
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(6px);
+  transform-origin: top right;
+  overflow: hidden;
+  transition: max-height 0.45s ease, opacity 0.35s ease, padding 0.45s ease;
+}
+
+.system-stats.is-open {
+  max-height: 200px;
+  opacity: 1;
+  padding: var(--ck-sp-4) var(--ck-sp-6);
+}
+
+.system-stats.is-closed {
+  max-height: 0;
+  opacity: 0;
+  padding: 0 var(--ck-sp-6);
+}
+
+.stats-header {
+  font-size: 10px;
+  letter-spacing: var(--ck-track-micro);
+  text-transform: uppercase;
+  color: var(--ck-text-ghost);
+  margin-bottom: var(--ck-sp-2);
+  border-bottom: 1px solid var(--ck-line);
+  padding-bottom: var(--ck-sp-2);
+}
+
+.stats-row {
+  display: flex;
+  align-items: center;
+  gap: var(--ck-sp-3);
+  white-space: pre;
+}
+
+.stats-label {
+  width: 32px;
+  color: var(--ck-text-ghost);
+  letter-spacing: 0.5px;
+  font-size: 12px;
+}
+
+.stats-bar {
+  color: var(--ck-phos-dim);
+  opacity: 0.7;
+  font-size: 13px;
+  letter-spacing: -0.5px;
+}
+
+.stats-pct {
+  color: var(--ck-phos);
+  min-width: 36px;
+  text-align: right;
+  font-size: 13px;
+}
+
+.hero-section {
+  margin-bottom: var(--ck-sp-12);
+  max-width: 900px;
+  padding: 0 var(--ck-sp-12);
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ck-sp-2);
+  font-size: var(--ck-fs-xs);
+  letter-spacing: var(--ck-track-micro);
+  text-transform: uppercase;
+  color: var(--ck-text-mute);
+  margin-bottom: var(--ck-sp-4);
+  border: 1px solid var(--ck-line-ui);
+  padding: var(--ck-sp-1) var(--ck-sp-3);
+}
+.hero-tag::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--ck-phos);
+  box-shadow: var(--ck-glow-box);
+  flex-shrink: 0;
+}
+
+.hero-section h1 {
+  font-size: var(--ck-fs-hero);
+  font-weight: var(--ck-fw-med);
+  letter-spacing: var(--ck-track-hero);
+  line-height: var(--ck-lh-tight);
+  margin: 0 0 var(--ck-sp-4) 0;
+  color: var(--ck-text);
+}
+
+.hero-section p {
+  font-size: var(--ck-fs-md);
+  color: var(--ck-text-dim);
+  line-height: var(--ck-lh-ui);
+  margin: 0;
+  max-width: 640px;
+}
+
+/* ---- Responsive -------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .app-sidebar { display: none; }
+  .app-header { padding: 0 var(--ck-sp-6); }
+  .canvas-container { padding: var(--ck-sp-6); }
+  .hero-section { padding: 0 var(--ck-sp-6); }
+  .hero-section h1 { font-size: 2rem; }
+}

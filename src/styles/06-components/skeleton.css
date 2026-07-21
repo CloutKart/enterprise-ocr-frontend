@@ -1,0 +1,107 @@
+/* ============================================================
+   SKELETON LOADER — revived (was dead code). ASCII block-glyph
+   shimmer shown in the results panel while globalProcessing.
+   ============================================================ */
+
+@keyframes ck-shimmer {
+  0%   { opacity: 0.35; }
+  50%  { opacity: 0.85; }
+  100% { opacity: 0.35; }
+}
+
+.skeleton-result {
+  border: 1px solid var(--ck-line);
+  background: var(--ck-bg-panel);
+}
+
+.skeleton-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--ck-sp-3) var(--ck-sp-4);
+  border-bottom: 1px solid var(--ck-line);
+}
+
+.skeleton-title {
+  height: 14px;
+  width: 140px;
+  background: var(--ck-line-strong);
+  animation: ck-shimmer 1.4s ease-in-out infinite;
+}
+
+.skeleton-actions {
+  display: flex;
+  gap: var(--ck-sp-2);
+}
+
+.skeleton-button {
+  height: 22px;
+  width: 60px;
+  border: 1px solid var(--ck-line);
+  animation: ck-shimmer 1.4s ease-in-out infinite;
+}
+
+.skeleton-content {
+  padding: var(--ck-sp-4);
+}
+
+.skeleton-lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ck-sp-2);
+}
+
+.skeleton-line {
+  height: 12px;
+  background: var(--ck-line);
+  animation: ck-shimmer 1.4s ease-in-out infinite;
+}
+.skeleton-line:nth-child(1) { width: 92%; animation-delay: 0s; }
+.skeleton-line:nth-child(2) { width: 78%; animation-delay: 0.15s; }
+.skeleton-line:nth-child(3) { width: 85%; animation-delay: 0.3s; }
+
+.skeleton-preview {
+  display: flex;
+  gap: var(--ck-sp-3);
+  align-items: center;
+  padding: var(--ck-sp-3);
+  border: 1px solid var(--ck-line);
+}
+
+.skeleton-image {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border: 1px solid var(--ck-line);
+  animation: ck-shimmer 1.4s ease-in-out infinite;
+}
+
+.skeleton-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ck-sp-2);
+  flex: 1;
+}
+
+.skeleton-filename {
+  height: 12px;
+  width: 65%;
+  background: var(--ck-line-strong);
+  animation: ck-shimmer 1.4s ease-in-out infinite;
+}
+
+.skeleton-metadata {
+  height: 10px;
+  width: 40%;
+  background: var(--ck-line);
+  animation: ck-shimmer 1.4s ease-in-out infinite;
+  animation-delay: 0.15s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-title, .skeleton-button, .skeleton-line,
+  .skeleton-image, .skeleton-filename, .skeleton-metadata {
+    animation: none;
+    opacity: 0.6;
+  }
+}

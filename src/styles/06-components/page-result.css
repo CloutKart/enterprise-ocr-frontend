@@ -1,0 +1,371 @@
+/* ============================================================
+   PAGE RESULT — view-mode OCR result card: header, actions,
+   preview/text grid, and inline HTML tables.
+   Replaces ~20 inline style objects from PageResult.js's
+   view-mode + renderContent(). See edit-overlay.css for the
+   fullscreen Edit Mode portal.
+   ============================================================ */
+
+/* ---- Results panel shell (wraps .pages-container) --------------------------- */
+.enhanced-ocr-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.results-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.enhanced-results-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--ck-sp-4);
+  padding: 0 var(--ck-sp-12) var(--ck-sp-4);
+}
+
+.results-title h2 {
+  font-size: var(--ck-fs-lg);
+  font-weight: var(--ck-fw-med);
+  color: var(--ck-text);
+}
+
+.results-summary {
+  font-size: var(--ck-fs-xs);
+  color: var(--ck-text-mute);
+  text-transform: uppercase;
+  letter-spacing: var(--ck-track-micro);
+  margin-top: 2px;
+}
+
+.empty-results {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ck-sp-3);
+  color: var(--ck-text-mute);
+  text-align: center;
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
+}
+
+
+
+.empty-icon {
+  color: var(--ck-text-ghost);
+}
+
+.empty-results h3 {
+  font-size: var(--ck-fs-base);
+  color: var(--ck-text-dim);
+  font-weight: var(--ck-fw-med);
+}
+
+.empty-results p {
+  font-size: var(--ck-fs-sm);
+  color: var(--ck-text-ghost);
+}
+
+.pages-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ck-sp-6);
+  padding: 0 var(--ck-sp-12) var(--ck-sp-12);
+}
+
+.page-result {
+  border: 1px solid var(--ck-line);
+  background: var(--ck-bg-panel);
+}
+
+.page-result.latest-page {
+  border-color: var(--ck-line-active);
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--ck-sp-3);
+  padding: var(--ck-sp-3) var(--ck-sp-4);
+  border-bottom: 1px solid var(--ck-line);
+}
+
+.page-info {
+  display: flex;
+  align-items: center;
+  gap: var(--ck-sp-3);
+  flex-wrap: wrap;
+}
+
+.page-info h4 {
+  font-size: var(--ck-fs-base);
+  font-weight: var(--ck-fw-med);
+  color: var(--ck-text);
+}
+
+.page-info .file-name {
+  font-size: var(--ck-fs-xs);
+  color: var(--ck-text-mute);
+}
+
+.token-count, .page-type {
+  font-size: var(--ck-fs-xs);
+  color: var(--ck-text-mute);
+  text-transform: uppercase;
+  letter-spacing: var(--ck-track-micro);
+}
+
+/* was an inline confidence-score pill: light-green on light-green.
+   Now a hairline badge in white phosphor. */
+.pr-confidence {
+  margin-left: var(--ck-sp-2);
+  font-size: var(--ck-fs-xs);
+  padding: 2px var(--ck-sp-2);
+  background: var(--ck-phos-wash);
+  color: var(--ck-phos);
+  border: 1px solid var(--ck-line-phos);
+}
+
+.page-actions {
+  display: flex;
+  gap: var(--ck-sp-2);
+  flex-wrap: wrap;
+}
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ck-sp-1);
+  font-family: var(--ck-font);
+  font-size: var(--ck-fs-xs);
+  padding: var(--ck-sp-1) var(--ck-sp-3);
+  border: 1px solid var(--ck-line-ui);
+  background: transparent;
+  color: var(--ck-text-dim);
+  cursor: pointer;
+  transition: all var(--ck-dur) var(--ck-ease-smooth);
+}
+.action-btn:hover:not(:disabled) {
+  border-color: var(--ck-phos);
+  color: var(--ck-text);
+}
+.action-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.action-btn.copied {
+  border-color: var(--ck-phos);
+  color: var(--ck-phos);
+}
+
+.page-content {
+  padding: var(--ck-sp-4);
+}
+
+.error-content {
+  display: flex;
+  align-items: center;
+  gap: var(--ck-sp-2);
+  color: var(--ck-err);
+  font-size: var(--ck-fs-sm);
+  padding: var(--ck-sp-3);
+  border: 1px solid var(--ck-err);
+  background: rgba(255, 92, 92, 0.06);
+}
+
+.error-icon {
+  font-family: var(--ck-font);
+  font-weight: var(--ck-fw-bold);
+}
+.error-icon::before {
+  content: "[!]";
+}
+
+.page-content-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: var(--ck-sp-6);
+}
+
+@media (max-width: 1200px) {
+  .page-content-grid { grid-template-columns: 1fr; }
+}
+
+.page-preview-container {
+  border: 1px solid var(--ck-line);
+  background: var(--ck-bg-inset);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.page-preview-image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* was an inline placeholder with a 📄 emoji */
+.no-preview-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ck-sp-2);
+  padding: var(--ck-sp-10);
+  color: var(--ck-text-mute);
+  text-align: center;
+}
+
+.placeholder-icon {
+  font-family: var(--ck-font);
+  font-size: var(--ck-fs-xl);
+  color: var(--ck-text-ghost);
+}
+.placeholder-icon::before {
+  content: "[ ]";
+}
+
+.placeholder-filename {
+  font-size: var(--ck-fs-xs);
+  color: var(--ck-text-ghost);
+}
+
+.extracted-content {
+  min-width: 0;
+}
+
+.text-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--ck-sp-3);
+  margin-bottom: var(--ck-sp-2);
+}
+
+.text-header h5 {
+  font-size: var(--ck-fs-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--ck-track-micro);
+  color: var(--ck-text-mute);
+}
+
+.text-stats {
+  font-size: var(--ck-fs-xs);
+  color: var(--ck-text-ghost);
+}
+
+/* was: inline backgroundColor:'#ffffff' — a white box on a black UI.
+   No glow here: this is the product, legibility over aesthetics. */
+.pr-text-box {
+  padding: var(--ck-sp-5);
+  background: var(--ck-bg-inset);
+  border: 1px solid var(--ck-line);
+  overflow-y: auto;
+  max-height: 700px;
+  width: 100%;
+  font-size: var(--ck-fs-read);
+  line-height: var(--ck-lh-read);
+  color: var(--ck-text);
+  /* load-bearing for OCR layout fidelity — carried forward from the old
+     style.css `.extracted-text-container * { text-align: left }` */
+  text-align: left;
+}
+.pr-text-box * {
+  text-align: left;
+}
+
+.pr-html, .pr-pre {
+  font-size: var(--ck-fs-read);
+  line-height: var(--ck-lh-read);
+  color: var(--ck-text);
+  margin: var(--ck-sp-3) 0;
+  padding: 0;
+}
+.pr-pre {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  background: none;
+  border: none;
+}
+
+/* ---- Inline OCR tables ------------------------------------------------------ */
+.pr-table-block {
+  margin: var(--ck-sp-5) 0;
+  position: relative;
+}
+
+.pr-table-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--ck-bg-panel);
+  border: 1px solid var(--ck-line-ui);
+  border-bottom: none;
+  padding: var(--ck-sp-2) var(--ck-sp-3);
+}
+
+.pr-table-label {
+  font-size: var(--ck-fs-xs);
+  font-weight: var(--ck-fw-med);
+  text-transform: uppercase;
+  letter-spacing: var(--ck-track-micro);
+  color: var(--ck-text-mute);
+}
+
+.pr-table-wrap {
+  border: 1px solid var(--ck-line-ui);
+  margin-top: 0;
+  overflow-x: auto;
+}
+
+/* OCR tables render arbitrary HTML via dangerouslySetInnerHTML — style the
+   generic elements so extracted tables read cleanly against black. */
+.pr-table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--ck-fs-sm);
+  color: var(--ck-text);
+}
+.pr-table-wrap th,
+.pr-table-wrap td {
+  border: 1px solid var(--ck-line);
+  padding: var(--ck-sp-1) var(--ck-sp-2);
+  text-align: left;
+}
+.pr-table-wrap th {
+  background: var(--ck-bg-hover);
+  color: var(--ck-text-mute);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: var(--ck-fs-xs);
+}
+
+.oilrig-art {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  filter: invert(1);
+  mix-blend-mode: screen; /* hides solid background */
+  opacity: 0.8;
+  pointer-events: none;
+  z-index: 1;
+}
+
+
+
+

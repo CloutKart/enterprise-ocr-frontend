@@ -1,0 +1,83 @@
+/* ============================================================
+   RESET — box model, global radius kill, focus, scrollbars,
+   body canvas (dotted grid).
+   ============================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  border-radius: var(--ck-radius); /* specificity 0 — loses to any intentional class rule */
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--ck-font);
+  font-size: var(--ck-fs-base);
+  line-height: var(--ck-lh-ui);
+  color: var(--ck-text);
+  background-color: var(--ck-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  overflow-x: hidden;
+
+  /* dotted grid canvas */
+  background-image: radial-gradient(circle at 1px 1px, var(--ck-grid-dot) 1px, transparent 0);
+  background-size: var(--ck-grid-pitch) var(--ck-grid-pitch);
+  background-attachment: fixed;
+}
+
+code, pre {
+  font-family: var(--ck-font);
+}
+
+h1, h2, h3, h4, h5, h6, p {
+  margin: 0;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--ck-phos);
+  color: var(--ck-fg-invert);
+}
+
+/* Focus — there was no :focus-visible rule anywhere before this. On black the
+   UA default ring is invisible. This is the single ring for the whole app. */
+:focus-visible {
+  outline: 2px solid var(--ck-phos);
+  outline-offset: 2px;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--ck-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--ck-line-strong);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ck-line-active);
+}
+
+/* forced-colors (Windows High Contrast) — background-image survives OS colour
+   overrides as garbage; kill the decorative layers explicitly. */
+@media (forced-colors: active) {
+  body {
+    background-image: none;
+  }
+}

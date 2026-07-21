@@ -4,21 +4,24 @@
     <meta charset="utf-8" />
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#3b82f6" />
-    <meta name="description" content="OpenOCR for ONGC - Advanced Document Text Extraction" />
-    <meta name="keywords" content="OCR, document extraction, ONGC, text recognition" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="ONGC GeoMind - OCR + RAG document terminal" />
+    <meta name="keywords" content="OCR, document extraction, ONGC, text recognition, RAG" />
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    
-    <!-- Google Fonts for Better Typography -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <title>OpenOCR for ONGC - Document Text Extraction</title>
+
+    <!-- Fonts are self-hosted (src/fonts/, loaded via src/styles/02-fonts.css)
+         so this app renders identically on an air-gapped ONGC intranet.
+         No external font requests are made. -->
+
+    <title>ONGC GeoMind // OCR-RAG Terminal</title>
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <noscript>
+      <div style="background:#000;color:#e6e6e6;font-family:ui-monospace,Menlo,Consolas,monospace;padding:48px;min-height:100vh;box-sizing:border-box;">
+        [!] JavaScript is required to run ONGC GeoMind.<br />Please enable it in your browser.
+      </div>
+    </noscript>
     <div id="root"></div>
   </body>
 </html>

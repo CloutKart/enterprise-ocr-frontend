@@ -1,0 +1,138 @@
+/* ============================================================
+   UPLOAD PANEL — mode buttons, action row, file preview grid,
+   processing indicator. All lives in the sidebar.
+   ============================================================ */
+
+/* ---- Mode tabs (OCR / Chatbot) ---------------------------------------- */
+.sidebar-modes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ck-sp-2);
+  margin-bottom: var(--ck-sp-6);
+}
+
+.mode-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--ck-sp-3);
+  padding: var(--ck-sp-3) var(--ck-sp-4);
+  background: transparent;
+  border: 1px solid var(--ck-line);
+  color: var(--ck-text-dim);
+  font-family: var(--ck-font);
+  font-size: var(--ck-fs-sm);
+  font-weight: var(--ck-fw-med);
+  text-transform: uppercase;
+  letter-spacing: var(--ck-track-micro);
+  cursor: pointer;
+  transition: all var(--ck-dur) var(--ck-ease-smooth);
+  text-align: left;
+}
+
+.mode-btn:hover {
+  border-color: var(--ck-line-active);
+  color: var(--ck-text);
+}
+
+.mode-btn.active {
+  background: var(--ck-bg-invert);
+  border-color: var(--ck-bg-invert);
+  color: var(--ck-fg-invert);
+  font-weight: var(--ck-fw-bold);
+}
+
+/* ---- Upload panel container -------------------------------------------- */
+.upload-panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.action-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--ck-sp-4);
+  margin-bottom: var(--ck-sp-4);
+}
+
+.processing-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ck-sp-2);
+}
+
+/* ---- Selected-file preview grid ----------------------------------------- */
+.preview-container {
+  margin-top: var(--ck-sp-4);
+}
+
+.preview-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ck-sp-1);
+  margin-bottom: var(--ck-sp-3);
+}
+
+.preview-title h3 {
+  font-size: var(--ck-fs-sm);
+  font-weight: var(--ck-fw-med);
+  color: var(--ck-text);
+}
+
+.file-count {
+  font-size: var(--ck-fs-xs);
+  color: var(--ck-text-mute);
+}
+
+.preview-info {
+  display: none; /* duplicate size info, hidden as before */
+}
+
+.info-badge {
+  font-size: var(--ck-fs-xs);
+  color: var(--ck-text-mute);
+  border: 1px solid var(--ck-line);
+  padding: 2px var(--ck-sp-2);
+}
+
+.preview-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ck-sp-2);
+}
+
+/* ---- Process button spacing ------------------------------------------------- */
+/* FileUpload.js applies "process-button btn btn--invert btn--block" — buttons.css
+   supplies the visual system, this just adds layout spacing specific to the slot. */
+.process-button {
+  margin-top: var(--ck-sp-2);
+  padding-block: var(--ck-sp-3);
+}
+
+.processing-indicator {
+  margin-top: var(--ck-sp-4);
+  padding: var(--ck-sp-3);
+  border: 1px solid var(--ck-line);
+  background: var(--ck-bg-inset);
+}
+
+.processing-header {
+  display: flex;
+  align-items: center;
+  gap: var(--ck-sp-2);
+  font-size: var(--ck-fs-xs);
+  color: var(--ck-text-dim);
+  margin-bottom: var(--ck-sp-2);
+}
+
+.page-progress {
+  color: var(--ck-text-mute);
+}
+
+/* ---- Bulk action row (results panel header) --------------------------------- */
+.bulk-actions {
+  display: flex;
+  gap: var(--ck-sp-2);
+  flex-wrap: wrap;
+}

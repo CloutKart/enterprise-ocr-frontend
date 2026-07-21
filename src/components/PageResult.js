@@ -1,7 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import ReactDOM from 'react-dom';
 import { Copy, Download, CheckCircle, Edit2, Save, ZoomIn, ZoomOut, X } from 'lucide-react';
-import './style.css';
 
 const PageResult = ({ result, isLatest }) => {
   const [copyStatus, setCopyStatus] = useState('idle');
@@ -24,7 +23,7 @@ const PageResult = ({ result, isLatest }) => {
   const handleSaveText = async () => {
     const sessionId = result.session_id || localStorage.getItem('ocr_session_id') || localStorage.getItem('session_id');
     if (!sessionId || !result.pageNumber) return;
-    
+
     let htmlToSave = editedText;
     if (isEditing && editorRef.current) {
         htmlToSave = editorRef.current.innerHTML;
@@ -39,7 +38,7 @@ const PageResult = ({ result, isLatest }) => {
         body: JSON.stringify({ text: htmlToSave })
       });
       if (!response.ok) throw new Error('Failed to save text');
-      
+
       result.extractedText = htmlToSave;
       setEditedText(htmlToSave);
       setSaveStatus('saved');
@@ -164,7 +163,7 @@ const PageResult = ({ result, isLatest }) => {
     const parts = htmlStr.split(/(<table[\s\S]*?<\/table>)/i);
     // Regex matches one or more <tr> elements (and optional tbody wrappers)
     const trRegex = /(?:[ \t\r\n]*(?:<tbody[^>]*>)?(?:[ \t\r\n]*<tr[^>]*>[\s\S]*?<\/tr>[ \t\r\n]*)+(?:<\/tbody>)?[ \t\r\n]*)+/gi;
-    
+
     return parts.map(part => {
       if (/^<table/i.test(part)) return part; // Already a table, leave it exactly as is
       return part.replace(trRegex, (match) => {
@@ -190,30 +189,23 @@ const PageResult = ({ result, isLatest }) => {
       if (/^<table/i.test(part)) {
         const currentTableIndex = tableCounter++;
         return (
-          <div key={index} className="table-block-container" style={{ margin: '20px 0', position: 'relative' }}>
-            <div className="table-action-bar" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#f8fafc', border: '1px solid #e2e8f0', borderBottom: 'none', padding: '8px 12px', borderTopLeftRadius: '6px', borderTopRightRadius: '6px' }}>
-              <span style={{ fontSize: '13px', fontWeight: '600', color: '#64748b' }}>Table {currentTableIndex + 1}</span>
-              <button onClick={() => handleExportSingleExcel(currentTableIndex)} className="action-btn export-btn" style={{ display: 'flex', alignItems: 'center', gap: '6px', background: '#10b981', color: '#ffffff', border: 'none', borderRadius: '4px', padding: '6px 12px', fontSize: '12px', fontWeight: '500', cursor: 'pointer' }}>
+          <div key={index} className="pr-table-block">
+            <div className="pr-table-bar">
+              <span className="pr-table-label">Table {currentTableIndex + 1}</span>
+              <button onClick={() => handleExportSingleExcel(currentTableIndex)} className="btn btn--ghost btn--xs">
                 <Download size={12} /> Export Table to Excel
               </button>
             </div>
-            <div className="html-table-wrapper table-responsive ocr-table-container" style={{ borderTopLeftRadius: '0px', borderTopRightRadius: '0px', border: '1px solid #e2e8f0', marginTop: 0 }} dangerouslySetInnerHTML={{ __html: part }} />
+            <div className="pr-table-wrap" dangerouslySetInnerHTML={{ __html: part }} />
           </div>
         );
       }
       if (!part.trim()) return null;
       const isHtml = /<\/?[a-z][\s\S]*>/i.test(part);
       if (isHtml) {
-        return (
-          <div key={index} className="html-text-wrapper" style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif', fontSize: '15px', lineHeight: '1.7', color: 'var(--text-primary)', margin: '12px 0', padding: 0 }} dangerouslySetInnerHTML={{ __html: part }} />
-        );
-      } else {
-        return (
-          <pre key={index} style={{ whiteSpace: 'pre-wrap', wordWrap: 'break-word', fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif', fontSize: '15px', lineHeight: '1.7', color: 'var(--text-primary)', margin: '12px 0', padding: 0, background: 'none', border: 'none' }}>
-            {part}
-          </pre>
-        );
+        return <div key={index} className="pr-html" dangerouslySetInnerHTML={{ __html: part }} />;
       }
+      return <pre key={index} className="pr-pre">{part}</pre>;
     });
   };
 
@@ -234,29 +226,28 @@ const PageResult = ({ result, isLatest }) => {
   const handleMouseUp = () => setIsPanning(false);
 
   // --- RENDER: EDIT MODE (fullscreen overlay) ---
-  // --- RENDER: EDIT MODE (fullscreen overlay) ---
   if (isEditing) {
     return ReactDOM.createPortal(
-      <div className="page-result editing-mode dark-mode-overrides" style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, zIndex: 9999, background: 'var(--bg-primary)', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+      <div className="pr-edit">
         {/* Header */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 24px', borderBottom: '1px solid var(--border-color)', background: 'var(--bg-primary)', flexShrink: 0 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <h4 style={{ margin: 0, fontSize: '16px' }}>Page {result.pageNumber}</h4>
-            <span style={{ fontSize: '13px', color: '#64748b' }}>{result.fileName}</span>
-            <span style={{ fontSize: '12px', padding: '3px 10px', borderRadius: '12px', background: 'var(--border-color)', color: 'var(--text-primary)', fontWeight: '600' }}>✏️ Edit Mode</span>
+        <div className="pr-edit-head">
+          <div className="pr-edit-head-info">
+            <h4>Page {result.pageNumber}</h4>
+            <span className="pr-edit-file">{result.fileName}</span>
+            <span className="pr-edit-badge">Edit Mode</span>
           </div>
-          <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+          <div className="pr-edit-actions">
             <button onClick={handleCopy} className={`action-btn copy-btn ${copyStatus}`} disabled={copyStatus === 'copying' || !result.extractedText}>
               {copyStatus === 'copied' ? <CheckCircle size={14} /> : <Copy size={14} />}
               {copyStatus === 'idle' && 'Copy'}
               {copyStatus === 'copying' && 'Copying...'}
               {copyStatus === 'copied' && 'Copied!'}
             </button>
-            <button onClick={handleSaveText} className="action-btn" disabled={saveStatus === 'saving'} style={{ background: 'var(--text-primary)', color: 'var(--bg-primary)', border: 'none', gap: '4px' }}>
+            <button onClick={handleSaveText} className="action-btn btn btn--invert" disabled={saveStatus === 'saving'}>
               <Save size={14} />
               {saveStatus === 'saving' ? 'Saving...' : 'Save Changes'}
             </button>
-            <button onClick={() => { setIsEditing(false); setEditedText(result.extractedText); setZoomLevel(1); }} className="action-btn" style={{ gap: '4px', background: 'transparent', color: 'var(--text-secondary)', border: '1px solid var(--border-color)' }}>
+            <button onClick={() => { setIsEditing(false); setEditedText(result.extractedText); setZoomLevel(1); }} className="action-btn">
               <X size={14} /> Cancel
             </button>
             <button onClick={handleDownload} className="action-btn download-btn" disabled={!result.extractedText || result.extractedText.trim() === ''}>
@@ -266,16 +257,16 @@ const PageResult = ({ result, isLatest }) => {
         </div>
 
         {/* Side-by-side body */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', flex: 1, overflow: 'hidden' }}>
+        <div className="pr-edit-body">
           {/* LEFT: Original PDF with zoom + pan */}
-          <div style={{ borderRight: '1px solid var(--border-color)', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '6px 16px', background: 'var(--bg-secondary)', borderBottom: '1px solid var(--border-color)', flexShrink: 0 }}>
-              <span style={{ fontSize: '13px', fontWeight: '600', color: 'var(--text-primary)' }}>Original Document</span>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <button onClick={handleZoomOut} title="Zoom Out" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '30px', height: '30px', border: '1px solid var(--border-color)', borderRadius: '6px', background: 'var(--bg-primary)', cursor: 'pointer', color: 'var(--text-primary)' }}><ZoomOut size={15} /></button>
-                <span onClick={handleZoomReset} title="Reset zoom" style={{ fontSize: '13px', fontWeight: '600', color: 'var(--text-primary)', minWidth: '48px', textAlign: 'center', cursor: 'pointer', userSelect: 'none' }}>{Math.round(zoomLevel * 100)}%</span>
-                <button onClick={handleZoomIn} title="Zoom In" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '30px', height: '30px', border: '1px solid var(--border-color)', borderRadius: '6px', background: 'var(--bg-primary)', cursor: 'pointer', color: 'var(--text-primary)' }}><ZoomIn size={15} /></button>
-                {zoomLevel > 1 && <span style={{ fontSize: '11px', color: 'var(--text-secondary)', marginLeft: '4px' }}>Drag to pan</span>}
+          <div className="pr-pane">
+            <div className="pr-pane-head">
+              <span>Original Document</span>
+              <div className="pr-zoom">
+                <button onClick={handleZoomOut} title="Zoom Out" className="pr-zoom-btn"><ZoomOut size={15} /></button>
+                <span onClick={handleZoomReset} title="Reset zoom" className="pr-zoom-val">{Math.round(zoomLevel * 100)}%</span>
+                <button onClick={handleZoomIn} title="Zoom In" className="pr-zoom-btn"><ZoomIn size={15} /></button>
+                {zoomLevel > 1 && <span className="pr-zoom-hint">Drag to pan</span>}
               </div>
             </div>
             <div
@@ -284,33 +275,41 @@ const PageResult = ({ result, isLatest }) => {
               onMouseMove={handleMouseMove}
               onMouseUp={handleMouseUp}
               onMouseLeave={handleMouseUp}
-              style={{ flex: 1, overflow: 'auto', background: 'var(--bg-primary)', cursor: zoomLevel > 1 ? (isPanning ? 'grabbing' : 'grab') : 'default', userSelect: 'none' }}
+              className={`pr-canvas ${zoomLevel > 1 ? 'is-zoomed' : ''} ${isPanning ? 'is-panning' : ''}`}
             >
               {result.preview ? (
-                <img src={result.preview} alt={`Page ${result.pageNumber} preview`} draggable={false} style={{ transform: `scale(${zoomLevel})`, transformOrigin: 'top left', transition: isPanning ? 'none' : 'transform 0.2s ease', display: 'block', width: '100%', imageRendering: 'auto' }} />
+                <img
+                  src={result.preview}
+                  alt={`Page ${result.pageNumber} preview`}
+                  draggable={false}
+                  style={{ '--pr-zoom': zoomLevel }}
+                />
               ) : (
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%', color: 'var(--text-secondary)' }}>
-                  <div style={{ textAlign: 'center' }}><div style={{ fontSize: '48px', marginBottom: '12px' }}>📄</div><div>No Preview Available</div></div>
+                <div className="pr-noprev">
+                  <div className="pr-noprev-inner">
+                    <div className="pr-noprev-glyph" />
+                    <div>No Preview Available</div>
+                  </div>
                 </div>
               )}
             </div>
           </div>
 
           {/* RIGHT: Editable content */}
-          <div style={{ display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '6px 16px', background: 'var(--bg-secondary)', borderBottom: '1px solid var(--border-color)', flexShrink: 0 }}>
-              <span style={{ fontSize: '13px', fontWeight: '600', color: 'var(--text-primary)' }}>Editable Content</span>
-              <span style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>
+          <div className="pr-pane">
+            <div className="pr-pane-head">
+              <span>Editable Content</span>
+              <span className="pr-stats">
                 {result.extractedText ? result.extractedText.split('\n').length : 0} lines | {result.extractedText ? result.extractedText.trim().split(/\s+/).filter(w => w.length > 0).length : 0} words
               </span>
             </div>
-            <div ref={textToCopyRef} style={{ flex: 1, padding: '16px', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+            <div ref={textToCopyRef} className="pr-editor-shell">
               <div
                 contentEditable
                 suppressContentEditableWarning
                 ref={editorRef}
                 dangerouslySetInnerHTML={{ __html: prepareEditableHtml(editedText) }}
-                style={{ width: '100%', flexShrink: 1, overflow: 'auto', padding: '20px', border: '1px solid var(--border-color)', borderRadius: '8px', outline: 'none', backgroundColor: 'transparent', fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif', fontSize: '15px', lineHeight: '1.7', color: 'var(--text-primary)', whiteSpace: 'pre-wrap', wordWrap: 'break-word', textAlign: 'left', boxSizing: 'border-box' }}
+                className="pr-editor"
               />
             </div>
           </div>
@@ -331,7 +330,7 @@ const PageResult = ({ result, isLatest }) => {
             <span className="token-count">{result.tokenCount} words processed</span>
           )}
           {result.confidence != null && (
-            <span className="confidence-score" style={{ marginLeft: '10px', fontSize: '13px', padding: '2px 6px', borderRadius: '4px', background: '#f0fdf4', color: '#166534', border: '1px solid #bbf7d0' }}>
+            <span className="pr-confidence">
               Confidence: {(result.confidence * 100).toFixed(1)}%
             </span>
           )}
@@ -348,7 +347,7 @@ const PageResult = ({ result, isLatest }) => {
             {copyStatus === 'copied' && 'Copied!'}
           </button>
 
-          <button onClick={() => setIsEditing(true)} className="action-btn" title="Edit text" style={{ gap: '4px' }}>
+          <button onClick={() => setIsEditing(true)} className="action-btn" title="Edit text">
             <Edit2 size={14} /> Edit
           </button>
 
@@ -369,7 +368,7 @@ const PageResult = ({ result, isLatest }) => {
       <div className="page-content">
         {result.error ? (
           <div className="error-content" role="alert">
-            <span className="error-icon">⚠️</span>
+            <span className="error-icon" aria-hidden="true" />
             <span>Error: {result.error}</span>
           </div>
         ) : (
@@ -379,7 +378,7 @@ const PageResult = ({ result, isLatest }) => {
                 <img src={result.preview} alt={`Page ${result.pageNumber} preview`} className="page-preview-image" loading="lazy" />
               ) : (
                 <div className="no-preview-placeholder">
-                  <div className="placeholder-icon">📄</div>
+                  <div className="placeholder-icon" aria-hidden="true" />
                   <div className="placeholder-text">
                     <div>No Preview Available</div>
                     <div className="placeholder-filename">Image processing...</div>
@@ -395,7 +394,7 @@ const PageResult = ({ result, isLatest }) => {
                   {result.extractedText ? result.extractedText.split('\n').length : 0} lines | {result.extractedText ? result.extractedText.trim().split(/\s+/).filter(word => word.length > 0).length : 0} words
                 </div>
               </div>
-              <div className="extracted-text-container" ref={textToCopyRef} style={{ padding: '20px', backgroundColor: '#ffffff', border: '1px solid #d0d0d0', borderRadius: '8px', boxShadow: '0 2px 4px rgba(0,0,0,0.02)', overflowY: 'auto', maxHeight: '700px', width: '100%', boxSizing: 'border-box' }}>
+              <div className="extracted-text-container pr-text-box" ref={textToCopyRef}>
                 {renderContent(result.extractedText)}
               </div>
             </div>

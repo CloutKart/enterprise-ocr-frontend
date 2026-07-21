@@ -1,0 +1,36 @@
+/* ============================================================
+   ONGC GeoMind — CRT Terminal stylesheet entry point.
+
+   This is the ONLY stylesheet imported from JavaScript
+   (src/index.js). Every component carries class names only —
+   no component imports its own CSS. @import is resolved at
+   BUILD TIME by css-loader, so this list — read top to bottom —
+   is the complete, deterministic cascade order. It no longer
+   depends on the React module graph or on which chunk a lazy()
+   component happens to load in (the old bug: ChatInterface.css
+   rode a lazy chunk and won by loading last, at runtime, only
+   after a user first opened chat).
+
+   Order matters. Do not reorder without re-reading the ordering
+   traps in the redesign plan.
+   ============================================================ */
+
+@import './01-tokens.css';
+@import './02-fonts.css';
+@import './03-reset.css';
+@import './04-primitives.css';
+@import './05-layout.css';
+
+@import './06-components/buttons.css';
+@import './06-components/forms.css';
+@import './06-components/upload.css';
+@import './06-components/workflow.css';
+@import './06-components/preview-card.css';
+@import './06-components/page-result.css';
+@import './06-components/edit-overlay.css';
+@import './06-components/chat.css';
+@import './06-components/boot.css';
+@import './06-components/skeleton.css';
+@import './06-components/error-boundary.css';
+
+@import './07-utilities.css';

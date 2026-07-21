@@ -1,0 +1,79 @@
+/* ============================================================
+   BOOT SEQUENCE — see src/components/BootSequence.js for the
+   mount/dismiss logic. This file is presentation only.
+   Mounted as a fixed sibling of .app-wrapper (never a wrapper),
+   so the real app can warm up underneath while this plays.
+   ============================================================ */
+
+.boot-root {
+  position: fixed;
+  inset: 0;
+  z-index: var(--ck-z-boot);
+  background: var(--ck-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity var(--ck-dur-slow) var(--ck-ease-smooth);
+}
+
+.boot-root.is-dismissing {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.boot-lines {
+  font-family: var(--ck-font);
+  font-size: var(--ck-fs-base);
+  line-height: 1.9;
+  color: var(--ck-text-dim);
+}
+
+.boot-line {
+  overflow: hidden;
+  white-space: nowrap;
+  width: 0;
+  animation: ck-type 220ms steps(38, end) forwards;
+  animation-delay: calc(var(--i) * 200ms);
+}
+
+.boot-line--ok::before {
+  content: "[ok] ";
+  color: var(--ck-phos);
+}
+
+.boot-line--head {
+  color: var(--ck-text);
+  font-weight: var(--ck-fw-bold);
+}
+
+.boot-line--rule {
+  color: var(--ck-text-ghost);
+}
+
+.boot-line--prompt {
+  color: var(--ck-text);
+}
+
+@keyframes ck-type {
+  from { width: 0; }
+  to { width: 38ch; }
+}
+
+.boot-skip-hint {
+  position: absolute;
+  bottom: var(--ck-sp-10);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: var(--ck-fs-xs);
+  color: var(--ck-text-ghost);
+  opacity: 0;
+  animation: ck-fade-in var(--ck-dur-slow) var(--ck-ease-smooth) 600ms forwards;
+}
+
+@keyframes ck-fade-in {
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boot-root { display: none; }
+}

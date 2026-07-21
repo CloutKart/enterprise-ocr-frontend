@@ -1,5 +1,4 @@
 import React from 'react';
-import './SkeletonLoader.css';
 
 export const ResultSkeleton = () => (
   <div className="skeleton-result">

@@ -1,0 +1,34 @@
+/* ============================================================
+   UTILITIES — loaded LAST. The only file in this codebase where
+   !important is permitted (the global reduced-motion kill).
+   grep -rn '!important' src/ must only ever match this file.
+   ============================================================ */
+
+.u-hidden {
+  display: none;
+}
+
+/* Hidden-but-focusable/selectable — used by FileUpload.js's copy-all
+   textarea, whose execCommand('copy') fallback calls .select() on it.
+   Must NEVER become display:none / visibility:hidden / [hidden]. */
+.u-offscreen {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .crt-scanlines {
+    animation: none !important;
+  }
+  .crt-caret::after {
+    animation: none !important;
+    opacity: 1; /* solid block, not stuck mid-blink */
+  }
+}

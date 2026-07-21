@@ -1,0 +1,367 @@
+/* ============================================================
+   CHAT — sidebar session list (honest empty state) + the RAG
+   chat transcript. Restyled from chat bubbles to a terminal
+   transcript: "> " prefixes the user, "◆ " prefixes the AI.
+   This sheet is part of the main bundle (not lazy) so it can
+   never win-by-loading-last against the rest of the cascade —
+   see 05-layout / index.css header comment for why that matters.
+   ============================================================ */
+
+/* ---- Sidebar session list ------------------------------------------------ */
+.chat-history-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ck-sp-4);
+  margin-top: var(--ck-sp-6);
+  overflow-y: auto;
+  flex: 1;
+}
+
+.new-chat-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ck-sp-2);
+  width: 100%;
+  padding: var(--ck-sp-3);
+  background: var(--ck-bg-invert);
+  color: var(--ck-fg-invert);
+  font-weight: var(--ck-fw-bold);
+  font-size: var(--ck-fs-sm);
+  border: none;
+  cursor: pointer;
+  transition: background var(--ck-dur), transform var(--ck-dur);
+}
+.new-chat-btn:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+.chat-history-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ck-sp-4);
+}
+
+.chat-history-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ck-sp-1);
+}
+
+.chat-history-label {
+  font-size: var(--ck-fs-micro);
+  color: var(--ck-text-mute);
+  font-weight: var(--ck-fw-med);
+  text-transform: uppercase;
+  letter-spacing: var(--ck-track-micro);
+  margin: 0 0 var(--ck-sp-1) 0;
+}
+
+.chat-history-item {
+  text-align: left;
+  padding: var(--ck-sp-2) var(--ck-sp-3);
+  background: transparent;
+  color: var(--ck-text-dim);
+  border: 1px solid transparent;
+  font-size: var(--ck-fs-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: all var(--ck-dur) var(--ck-ease-smooth);
+}
+
+.chat-history-item:hover {
+  border-color: var(--ck-line);
+  color: var(--ck-text);
+}
+
+.chat-history-item.active {
+  background: var(--ck-bg-panel);
+  border-color: var(--ck-line-ui);
+  color: var(--ck-text);
+}
+
+/* honest empty state — replaces five hardcoded fake session names */
+.chat-sessions-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ck-sp-1);
+  padding: var(--ck-sp-4) var(--ck-sp-1);
+  color: var(--ck-text-ghost);
+  font-size: var(--ck-fs-xs);
+}
+.chat-sessions-empty::before {
+  content: "";
+  width: 100%;
+  border-top: 1px dashed var(--ck-line);
+  margin-bottom: var(--ck-sp-2);
+}
+
+.chat-loading {
+  display: flex;
+  align-items: center;
+  gap: var(--ck-sp-2);
+  color: var(--ck-text-mute);
+  padding: var(--ck-sp-10);
+  font-size: var(--ck-fs-sm);
+}
+
+/* ---- Chat transcript ------------------------------------------------------- */
+.chat-interface {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - var(--ck-header-h));
+  overflow: hidden;
+  flex: 1;
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--ck-sp-3) var(--ck-sp-6);
+  border-bottom: 1px solid var(--ck-line);
+}
+
+.chat-title {
+  display: flex;
+  align-items: center;
+  gap: var(--ck-sp-2);
+  color: var(--ck-text);
+}
+.chat-title h3 {
+  font-size: var(--ck-fs-base);
+  font-weight: var(--ck-fw-med);
+  text-transform: uppercase;
+  letter-spacing: var(--ck-track-micro);
+}
+
+.document-name {
+  font-size: var(--ck-fs-xs);
+  color: var(--ck-text-mute);
+  margin-left: var(--ck-sp-2);
+}
+
+.chat-controls {
+  display: flex;
+  gap: var(--ck-sp-2);
+}
+
+.control-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--ck-line-ui);
+  background: transparent;
+  color: var(--ck-text-dim);
+  cursor: pointer;
+  transition: border-color var(--ck-dur), color var(--ck-dur);
+}
+.control-btn:hover {
+  border-color: var(--ck-phos);
+  color: var(--ck-text);
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--ck-sp-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ck-sp-4);
+}
+
+.message {
+  display: flex;
+  gap: var(--ck-sp-3);
+  max-width: 720px;
+}
+
+.message.user {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.message-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: var(--ck-text-mute);
+  font-family: var(--ck-font);
+  font-size: var(--ck-fs-sm);
+}
+.message.user .message-avatar::before { content: ">"; color: var(--ck-phos); }
+.message.ai .message-avatar::before { content: "\25c6"; color: var(--ck-text-mute); }
+.message-avatar svg { display: none; } /* replaced by the glyph above */
+
+.message-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ck-sp-1);
+  min-width: 0;
+}
+
+.message-bubble {
+  position: relative;
+  border: 1px solid var(--ck-line);
+  padding: var(--ck-sp-3) var(--ck-sp-4);
+  font-size: var(--ck-fs-read);
+  line-height: var(--ck-lh-read);
+  color: var(--ck-text);
+}
+.message.user .message-bubble {
+  background: var(--ck-bg-panel);
+  border-color: var(--ck-line-ui);
+}
+.message.ai .message-bubble {
+  background: transparent;
+}
+
+.message-bubble p {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.copy-message-btn {
+  position: absolute;
+  top: var(--ck-sp-1);
+  right: var(--ck-sp-1);
+  border: none;
+  background: transparent;
+  color: var(--ck-text-ghost);
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity var(--ck-dur), color var(--ck-dur);
+}
+.message-bubble:hover .copy-message-btn {
+  opacity: 1;
+}
+.copy-message-btn:hover {
+  color: var(--ck-text);
+}
+
+.message-time {
+  font-size: var(--ck-fs-micro);
+  color: var(--ck-text-ghost);
+}
+.message.user .message-time {
+  text-align: right;
+}
+
+.typing-indicator {
+  display: flex;
+  gap: 4px;
+  padding: var(--ck-sp-2) 0;
+}
+.typing-indicator span {
+  width: 5px;
+  height: 5px;
+  background: var(--ck-text-mute);
+  animation: ck-typing 1s var(--ck-ease) infinite;
+}
+.typing-indicator span:nth-child(2) { animation-delay: 0.15s; }
+.typing-indicator span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes ck-typing {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+
+.suggested-questions {
+  padding: 0 var(--ck-sp-6) var(--ck-sp-3);
+}
+.suggested-questions p {
+  font-size: var(--ck-fs-xs);
+  color: var(--ck-text-mute);
+  text-transform: uppercase;
+  letter-spacing: var(--ck-track-micro);
+  margin-bottom: var(--ck-sp-2);
+}
+
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ck-sp-2);
+}
+
+.suggestion-btn {
+  font-size: var(--ck-fs-xs);
+  padding: var(--ck-sp-1) var(--ck-sp-3);
+  border: 1px solid var(--ck-line-ui);
+  background: transparent;
+  color: var(--ck-text-dim);
+  cursor: pointer;
+  transition: border-color var(--ck-dur), color var(--ck-dur);
+}
+.suggestion-btn:hover {
+  border-color: var(--ck-phos);
+  color: var(--ck-text);
+}
+
+.chat-input-container {
+  border-top: 1px solid var(--ck-line);
+  padding: var(--ck-sp-4) var(--ck-sp-6);
+}
+
+.chat-input {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--ck-sp-3);
+  border: 1px solid var(--ck-line-ui);
+  padding: var(--ck-sp-2) var(--ck-sp-3);
+  background: var(--ck-bg-inset);
+}
+.chat-input:focus-within {
+  border-color: var(--ck-phos);
+}
+
+.chat-input textarea {
+  flex: 1;
+  resize: none;
+  border: none;
+  background: transparent;
+  color: var(--ck-text);
+  font-family: var(--ck-font);
+  font-size: var(--ck-fs-read);
+  line-height: var(--ck-lh-ui);
+  outline: none;
+}
+.chat-input textarea::placeholder {
+  color: var(--ck-text-ghost);
+}
+
+.send-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border: 1px solid var(--ck-line-ui);
+  background: transparent;
+  color: var(--ck-text);
+  cursor: pointer;
+  transition: all var(--ck-dur);
+}
+.send-btn:hover:not(:disabled) {
+  background: var(--ck-bg-invert);
+  color: var(--ck-fg-invert);
+  border-color: var(--ck-bg-invert);
+}
+.send-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.input-status {
+  margin-top: var(--ck-sp-2);
+  font-size: var(--ck-fs-xs);
+  color: var(--ck-text-mute);
+}

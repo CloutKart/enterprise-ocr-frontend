@@ -1,0 +1,106 @@
+/* ============================================================
+   BUTTONS — .btn system. Replaces .process-button / .clear-btn /
+   .bulk-btn / .action-btn / .file-button and their green/blue
+   variants with one consistent set.
+   ============================================================ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ck-sp-2);
+  font-family: var(--ck-font);
+  font-size: var(--ck-fs-sm);
+  font-weight: var(--ck-fw-med);
+  letter-spacing: 0.02em;
+  padding: var(--ck-sp-2) var(--ck-sp-4);
+  border: 1px solid var(--ck-line-ui);
+  background: transparent;
+  color: var(--ck-text);
+  cursor: pointer;
+  transition: background var(--ck-dur) var(--ck-ease-smooth),
+              border-color var(--ck-dur) var(--ck-ease-smooth),
+              color var(--ck-dur) var(--ck-ease-smooth),
+              transform var(--ck-dur) var(--ck-ease-smooth);
+  white-space: nowrap;
+}
+
+.btn:hover:not(:disabled) {
+  border-color: var(--ck-line-active);
+  background: var(--ck-bg-hover);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn--xs {
+  font-size: var(--ck-fs-xs);
+  padding: var(--ck-sp-1) var(--ck-sp-2);
+}
+
+/* Primary — inverted white fill, the app's one "loud" affordance */
+.btn--invert {
+  background: var(--ck-bg-invert);
+  color: var(--ck-fg-invert);
+  border-color: var(--ck-bg-invert);
+  font-weight: var(--ck-fw-bold);
+}
+.btn--invert:hover:not(:disabled) {
+  background: #ffffff;
+  border-color: #ffffff;
+  transform: translateY(-1px);
+}
+.btn--invert:disabled {
+  background: var(--ck-line-strong);
+  border-color: var(--ck-line-strong);
+  color: var(--ck-text-mute);
+  opacity: 1;
+}
+
+/* Ghost — outlined, used for secondary/export actions */
+.btn--ghost {
+  background: transparent;
+  border-color: var(--ck-line-ui);
+  color: var(--ck-text-dim);
+}
+.btn--ghost:hover:not(:disabled) {
+  border-color: var(--ck-phos);
+  color: var(--ck-text);
+}
+
+/* Danger — errors only, still monochrome-first with a red hairline */
+.btn--danger {
+  border-color: var(--ck-err);
+  color: var(--ck-err);
+}
+.btn--danger:hover:not(:disabled) {
+  background: rgba(255, 92, 92, 0.08);
+}
+
+/* Block — full width, for the sidebar's primary action */
+.btn--block {
+  width: 100%;
+}
+
+/* Status-suffixed variants (copy/export "copied!" feedback) */
+.btn.copying, .btn.exporting {
+  color: var(--ck-text-mute);
+}
+.btn.copied {
+  border-color: var(--ck-phos);
+  color: var(--ck-phos);
+}
+
+.spinning {
+  animation: ck-spin 1s linear infinite;
+}
+@keyframes ck-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinning { animation: none; }
+}

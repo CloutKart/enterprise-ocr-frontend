@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
+import ReactDOM from 'react-dom';
 import { FileText, Eye, Loader2, CheckCircle, AlertCircle } from 'lucide-react';
 import { getPdfThumbnail, getPDFPageCount } from '../utils/pdfUtils';
-import './FilePreviewCard.css';
 
 const FilePreviewCard = ({ file }) => {
   const [previewUrl, setPreviewUrl] = useState(null);
@@ -38,32 +38,54 @@ const FilePreviewCard = ({ file }) => {
     setImageLoaded(true);
   };
 
+  const openPopup = () => imageLoaded && setShowPopup(true);
+  const closePopup = () => setShowPopup(false);
+  const handleTriggerKeyDown = (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openPopup();
+    }
+  };
+
+  useEffect(() => {
+    if (!showPopup) return;
+    const handleEscape = (e) => { if (e.key === 'Escape') closePopup(); };
+    window.addEventListener('keydown', handleEscape);
+    return () => window.removeEventListener('keydown', handleEscape);
+  }, [showPopup]);
+
   return (
     <div className={`file-preview-card ${processingState}`}>
       <div className="file-preview-content">
         {previewUrl ? (
-          <div 
+          <div
             className="image-preview-container"
-            onMouseEnter={() => setShowPopup(true)}
-            onMouseLeave={() => setShowPopup(false)}
+            role="button"
+            tabIndex={0}
+            aria-label={`Enlarge preview of ${file.name}`}
+            onClick={openPopup}
+            onKeyDown={handleTriggerKeyDown}
           >
-            <img 
-              src={previewUrl} 
-              alt={file.name} 
+            <img
+              src={previewUrl}
+              alt={file.name}
               className={file.type === 'application/pdf' ? 'preview-pdf' : 'preview-image'}
               loading="lazy"
               onLoad={handleImageLoad}
             />
             <div className="image-overlay">
               <Eye size={20} />
-              <span>Hover to enlarge</span>
+              <span>Click to enlarge</span>
             </div>
-            
-            {showPopup && imageLoaded && (
-              <div className="image-popup-overlay" onClick={() => setShowPopup(false)}>
+
+            {showPopup && imageLoaded && ReactDOM.createPortal(
+              <div
+                className="image-popup-overlay"
+                onClick={(e) => { e.stopPropagation(); closePopup(); }}
+              >
                 <div className="image-popup" onClick={(e) => e.stopPropagation()}>
-                  <img 
-                    src={previewUrl} 
+                  <img
+                    src={previewUrl}
                     alt={`${file.name} - Enlarged`}
                     className="popup-image"
                   />
@@ -74,16 +96,17 @@ const FilePreviewCard = ({ file }) => {
                       {pageCount && ` • ${pageCount} pages`}
                     </span>
                   </div>
-                  <button 
+                  <button
                     className="popup-close"
-                    onClick={() => setShowPopup(false)}
+                    onClick={closePopup}
                     title="Close"
                     aria-label="Close preview"
                   >
                     ×
                   </button>
                 </div>
-              </div>
+              </div>,
+              document.body
             )}
           </div>
         ) : (

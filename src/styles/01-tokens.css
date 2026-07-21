@@ -1,0 +1,125 @@
+/* ============================================================
+   DESIGN TOKENS — ONGC GeoMind CRT Terminal
+   Single source of truth. Every colour, size and timing value
+   used anywhere in the app must be a var() read from here.
+   White phosphor: accent/active/caret/glow render in greyscale.
+   Only --ck-warn (amber) and --ck-err (red) carry colour.
+   ============================================================ */
+
+:root {
+  /* ---- SURFACES ---------------------------------------------------- */
+  --ck-bg: #000000;            /* canvas — pure black */
+  --ck-bg-raised: #060606;     /* sidebar, header */
+  --ck-bg-panel: #0b0b0b;      /* cards, result panels */
+  --ck-bg-inset: #030303;      /* wells, text areas, code */
+  --ck-bg-hover: #121212;
+  --ck-bg-invert: #ededed;     /* inverted primary button */
+  --ck-fg-invert: #000000;     /* 17.4:1 on --ck-bg-invert */
+
+  /* ---- HAIRLINES — split matters for WCAG 1.4.11 ------------------- */
+  --ck-line: #1a1a1a;          /* 1.2:1 — DECORATIVE ONLY, never a sole affordance */
+  --ck-line-strong: #2e2e2e;   /* 1.6:1 — decorative emphasis */
+  --ck-line-ui: #616161;       /* 3.4:1 — every input/textarea/button/dropzone border */
+  --ck-line-active: #8a8a8a;   /* 6.1:1 — hover/focus boundary */
+  --ck-line-phos: rgba(255, 255, 255, 0.4);
+
+  /* ---- TEXT TIERS --------------------------------------------------- */
+  --ck-text: #e6e6e6;          /* 16.8:1 — body, headings */
+  --ck-text-dim: #b4b4b4;      /* 10.1:1 — secondary */
+  --ck-text-mute: #8a8a8a;     /*  6.1:1 — micro-labels */
+  --ck-text-ghost: #5a5a5a;    /*  3.0:1 — DECORATIVE ONLY (hatch, grid dots) */
+
+  /* ---- PHOSPHOR (white) ---------------------------------------------- */
+  --ck-phos: #ffffff;          /* 21:1 — accent, active states, caret */
+  --ck-phos-dim: #b4b4b4;
+  --ck-phos-wash: rgba(255, 255, 255, 0.07);
+  --ck-phos-edge: rgba(255, 255, 255, 0.28);
+
+  /* ---- STATUS — the only colour in the app --------------------------- */
+  --ck-warn: #e3b341;          /* 10.7:1 */
+  --ck-err: #ff5c5c;           /*  6.8:1 */
+  --ck-ok: var(--ck-phos);
+
+  /* ---- TYPE ----------------------------------------------------------- */
+  --ck-font: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --ck-fs-micro: 10px;   /* decorative only */
+  --ck-fs-xs: 11px;      /* smallest informational text */
+  --ck-fs-sm: 12px;
+  --ck-fs-base: 13px;
+  --ck-fs-read: 14px;    /* OCR extracted text — never smaller */
+  --ck-fs-md: 16px;
+  --ck-fs-lg: 19px;
+  --ck-fs-xl: 24px;
+  --ck-fs-2xl: 32px;
+  --ck-fs-hero: clamp(1.9rem, 4vw, 3.1rem);
+
+  --ck-lh-tight: 1.15;
+  --ck-lh-ui: 1.45;
+  --ck-lh-read: 1.75;   /* OCR text */
+
+  --ck-track-hero: -0.035em;  /* mono needs negative tracking when large */
+  --ck-track-head: -0.015em;
+  --ck-track-micro: 0.20em;   /* uppercase wide-tracked micro-labels */
+
+  --ck-fw-reg: 400;
+  --ck-fw-med: 500;
+  --ck-fw-bold: 700;
+
+  /* ---- SPACE (4px base) ------------------------------------------------ */
+  --ck-sp-1: 4px;  --ck-sp-2: 8px;   --ck-sp-3: 12px;  --ck-sp-4: 16px;
+  --ck-sp-5: 20px; --ck-sp-6: 24px;  --ck-sp-8: 32px;  --ck-sp-10: 40px;
+  --ck-sp-12: 48px; --ck-sp-16: 64px;
+
+  /* ---- GEOMETRY ---------------------------------------------------------- */
+  --ck-radius: 0;       /* sharp corners, globally */
+  --ck-hairline: 1px;
+  --ck-sidebar-w: 320px;
+  --ck-header-h: 52px;
+  --ck-grid-pitch: 22px;
+  --ck-grid-dot: #232323;
+  --ck-bracket: 9px;
+  --ck-hatch-gap: 6px;
+
+  /* ---- MOTION -------------------------------------------------------------- */
+  --ck-dur-fast: 90ms;
+  --ck-dur: 160ms;
+  --ck-dur-slow: 320ms;
+  --ck-ease: steps(1, end);  /* terminals don't ease */
+  --ck-ease-smooth: cubic-bezier(0.2, 0, 0.1, 1);
+
+  /* ---- CRT EFFECT KNOBS — a11y media queries below flip these -------------- */
+  --ck-scanline-alpha: 0.10;
+  --ck-scanline-opacity: 1;
+  --ck-scanline-pitch: 3px;
+  --ck-glow-text: 0 0 4px rgba(255, 255, 255, 0.30), 0 0 14px rgba(255, 255, 255, 0.08);
+  --ck-glow-box: 0 0 0 1px var(--ck-phos-edge), 0 0 18px -4px var(--ck-phos-edge);
+
+  /* ---- Z-SCALE — declare once, obey everywhere ------------------------------ */
+  --ck-z-base: 1;
+  --ck-z-sidebar: 10;
+  --ck-z-popup: 400;
+  --ck-z-modal: 900;    /* PageResult edit portal — replaces its inline 9999 */
+  --ck-z-boot: 9500;
+  --ck-z-crt: 9999;     /* scanlines sit above everything, including the modal */
+}
+
+/* prefers-contrast: more — six lines of reassignment restyle the whole app */
+@media (prefers-contrast: more) {
+  :root {
+    --ck-scanline-opacity: 0;
+    --ck-glow-text: none;
+    --ck-glow-box: 0 0 0 1px var(--ck-phos);
+    --ck-line: #4a4a4a;
+    --ck-line-strong: #6e6e6e;
+    --ck-line-ui: #9a9a9a;
+    --ck-text-mute: var(--ck-text-dim);
+    --ck-text-ghost: var(--ck-text-mute);
+    --ck-grid-dot: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ck-scanline-opacity: 1; /* keep the static texture, only motion is killed (07-utilities.css) */
+  }
+}
