@@ -68,13 +68,14 @@ const TypewriterText = () => {
   return <p>{text}<span className="crt-caret" /></p>;
 };
 
-const BAR_LEN = 20;
 const SystemStats = ({ visible }) => {
   const [cpu, setCpu] = useState(52);
   const [gpu, setGpu] = useState(68);
   const [mem, setMem] = useState(41);
   const [shouldRender, setShouldRender] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
+  const [barLen, setBarLen] = useState(28);
+  const containerRef = useRef(null);
 
   useEffect(() => {
     if (visible) {
@@ -93,6 +94,35 @@ const SystemStats = ({ visible }) => {
     }
   }, [visible]);
 
+  // Dynamically calculate the ASCII bar length based on window width
+  useEffect(() => {
+    if (!shouldRender) return;
+    
+    const updateBarLen = () => {
+      // main area is window width - sidebar width (320px)
+      const mainWidth = window.innerWidth - 320;
+      
+      // CSS left is clamp(450px, 45%, 800px)
+      let leftPos = mainWidth * 0.45;
+      if (leftPos < 450) leftPos = 450;
+      if (leftPos > 800) leftPos = 800;
+      
+      // We want to leave a 32px gap on the right edge
+      const maxContainerWidth = mainWidth - leftPos - 32;
+      
+      // Subtract non-bar widths: padding (64), labels (36), % (40), gaps (24) = ~164px
+      const availableBarWidth = maxContainerWidth - 164;
+      
+      // 15px monospace char is about 9px wide
+      const chars = Math.max(15, Math.floor(availableBarWidth / 9));
+      setBarLen(chars);
+    };
+
+    updateBarLen();
+    window.addEventListener('resize', updateBarLen);
+    return () => window.removeEventListener('resize', updateBarLen);
+  }, [shouldRender]);
+
   useEffect(() => {
     if (!visible) return;
     const drift = (prev, min, max) => {
@@ -108,14 +138,14 @@ const SystemStats = ({ visible }) => {
   }, [visible]);
 
   const bar = (pct) => {
-    const filled = Math.round((pct / 100) * BAR_LEN);
-    return '\u2588'.repeat(filled) + '\u2591'.repeat(BAR_LEN - filled);
+    const filled = Math.round((pct / 100) * barLen);
+    return '\u2588'.repeat(filled) + '\u2591'.repeat(Math.max(0, barLen - filled));
   };
 
   if (!shouldRender) return null;
 
   return (
-    <div className={`system-stats ${isOpen ? 'is-open' : 'is-closed'}`}>
+    <div ref={containerRef} className={`system-stats ${isOpen ? 'is-open' : 'is-closed'}`}>
       <div className="stats-header">SYS MONITOR</div>
       <div className="stats-row"><span className="stats-label">CPU</span><span className="stats-bar">{bar(cpu)}</span><span className="stats-pct">{String(cpu).padStart(2,'\u00a0')}%</span></div>
       <div className="stats-row"><span className="stats-label">GPU</span><span className="stats-bar">{bar(gpu)}</span><span className="stats-pct">{String(gpu).padStart(2,'\u00a0')}%</span></div>
@@ -700,7 +730,7 @@ const FileUpload = ({ onOCRComplete }) => {
                   status={files.length > 0 ? 'completed' : 'active'}
                 />
                 
-                <div className={`workflow-split ${files.length > 0 ? 'completed' : 'active'}`}>
+                <div className={`workflow-split ${globalProcessing ? 'is-processing' : (files.length > 0 ? 'completed' : 'active')}`}>
                   <div className="workflow-branch">
                     <WorkflowNode
                       icon={XYZIcon}
@@ -721,7 +751,7 @@ const FileUpload = ({ onOCRComplete }) => {
                   </div>
                 </div>
 
-                <div className={`workflow-merge-connector ${pageResults.length > 0 ? 'completed' : (globalProcessing ? 'active' : 'default')}`} />
+                <div className={`workflow-merge-connector ${globalProcessing ? 'is-processing' : (pageResults.length > 0 ? 'completed' : 'default')}`} />
 
                 <WorkflowNode
                   icon={FileText}

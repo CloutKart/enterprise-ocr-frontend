@@ -26,10 +26,10 @@
   width: 100%;
   background-color: var(--ck-bg-panel);
   border: 1px solid var(--ck-line);
-  padding: var(--ck-sp-3) var(--ck-sp-4);
+  padding: var(--ck-sp-2) var(--ck-sp-3);
   display: flex;
   align-items: center;
-  gap: var(--ck-sp-4);
+  gap: var(--ck-sp-3);
   position: relative;
   transition: border-color var(--ck-dur), box-shadow var(--ck-dur);
   z-index: 2;
@@ -92,12 +92,16 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 28px;
+  height: 28px;
   flex-shrink: 0;
   background-color: var(--ck-bg-inset);
   border: 1px solid var(--ck-line);
   color: var(--ck-text-mute);
+}
+.node-icon-wrapper svg {
+  width: 14px;
+  height: 14px;
 }
 .workflow-node.active .node-icon-wrapper,
 .workflow-node.completed .node-icon-wrapper {
@@ -128,20 +132,21 @@
 }
 
 .workflow-connector {
-  width: 0px;
+  width: 1px;
   height: 20px;
-  border-left: 1px dashed var(--ck-line);
+  background-image: linear-gradient(180deg, var(--ck-line) 50%, transparent 50%);
+  background-size: 1px 8px;
+  background-repeat: repeat-y;
   position: relative;
   z-index: 1;
-  transition: border-color var(--ck-dur);
 }
 
 .workflow-connector.active {
-  border-color: var(--ck-phos);
+  background-image: linear-gradient(180deg, var(--ck-phos) 50%, transparent 50%);
 }
 
 .workflow-connector.completed {
-  border-color: var(--ck-line-active);
+  background-image: linear-gradient(180deg, var(--ck-line-active) 50%, transparent 50%);
 }
 
 /* Split & Merge Workflow Styles */
@@ -161,31 +166,39 @@
 
 /* Make branched boxes slightly smaller */
 .workflow-branch .workflow-node {
-  padding: var(--ck-sp-2) var(--ck-sp-3);
+  padding: 6px 8px;
+  gap: var(--ck-sp-2);
 }
 
 .workflow-branch .node-title {
-  font-size: var(--ck-fs-sm);
-}
-
-.workflow-branch .node-subtitle {
   font-size: 10px;
 }
 
+.workflow-branch .node-subtitle {
+  font-size: 9px;
+}
+
+.workflow-branch .node-icon-wrapper {
+  width: 24px;
+  height: 24px;
+}
+
 .workflow-branch .node-icon-wrapper svg {
-  width: 16px;
-  height: 16px;
+  width: 12px;
+  height: 12px;
 }
 
 /* Horizontal line spanning centers */
 .workflow-split::before {
   content: '';
   position: absolute;
-  top: calc(var(--ck-sp-2) * -1); /* vertical gap is still sp-2 */
+  top: calc(var(--ck-sp-2) * -1);
   left: calc(25% - var(--ck-sp-2) / 4);
   right: calc(25% - var(--ck-sp-2) / 4);
-  border-top: 1px dashed var(--ck-line);
-  transition: border-color var(--ck-dur);
+  height: 1px;
+  background-image: linear-gradient(90deg, var(--ck-line) 50%, transparent 50%);
+  background-size: 8px 1px;
+  background-repeat: repeat-x;
 }
 
 /* Vertical drops into branches */
@@ -196,9 +209,12 @@
   left: calc(25% - var(--ck-sp-2) / 4);
   width: calc(50% + var(--ck-sp-2) / 2);
   height: var(--ck-sp-2);
-  border-left: 1px dashed var(--ck-line);
-  border-right: 1px dashed var(--ck-line);
-  transition: border-color var(--ck-dur);
+  background-image: 
+    linear-gradient(180deg, var(--ck-line) 50%, transparent 50%),
+    linear-gradient(180deg, var(--ck-line) 50%, transparent 50%);
+  background-size: 1px 8px, 1px 8px;
+  background-repeat: repeat-y, repeat-y;
+  background-position: left top, right top;
   pointer-events: none;
 }
 
@@ -216,10 +232,13 @@
   left: calc(25% - var(--ck-sp-2) / 4);
   width: calc(50% + var(--ck-sp-2) / 2);
   height: var(--ck-sp-2);
-  border-left: 1px dashed var(--ck-line);
-  border-right: 1px dashed var(--ck-line);
-  border-bottom: 1px dashed var(--ck-line);
-  transition: border-color var(--ck-dur);
+  background-image: 
+    linear-gradient(180deg, var(--ck-line) 50%, transparent 50%), /* left */
+    linear-gradient(180deg, var(--ck-line) 50%, transparent 50%), /* right */
+    linear-gradient(90deg, var(--ck-line) 50%, transparent 50%);  /* bottom */
+  background-size: 1px 8px, 1px 8px, 8px 1px;
+  background-repeat: repeat-y, repeat-y, repeat-x;
+  background-position: left top, right top, left bottom;
 }
 
 /* Central drop to Logic Output */
@@ -229,43 +248,117 @@
   top: 0;
   left: 50%;
   height: 100%;
-  border-left: 1px dashed var(--ck-line);
-  transition: border-color var(--ck-dur);
+  width: 1px;
+  background-image: linear-gradient(180deg, var(--ck-line) 50%, transparent 50%);
+  background-size: 1px 8px;
+  background-repeat: repeat-y;
 }
 
 /* Active states */
-.workflow-split.active::before,
-.workflow-split.active::after,
-.workflow-merge-connector.active::before,
+.workflow-split.active::before {
+  background-image: linear-gradient(90deg, var(--ck-phos) 50%, transparent 50%);
+}
+.workflow-split.active::after {
+  background-image: 
+    linear-gradient(180deg, var(--ck-phos) 50%, transparent 50%),
+    linear-gradient(180deg, var(--ck-phos) 50%, transparent 50%);
+}
+.workflow-merge-connector.active::before {
+  background-image: 
+    linear-gradient(180deg, var(--ck-phos) 50%, transparent 50%),
+    linear-gradient(180deg, var(--ck-phos) 50%, transparent 50%),
+    linear-gradient(90deg, var(--ck-phos) 50%, transparent 50%);
+}
 .workflow-merge-connector.active::after {
-  border-color: var(--ck-phos);
+  background-image: linear-gradient(180deg, var(--ck-phos) 50%, transparent 50%);
+}
+
+@keyframes marchX {
+  from { background-position: 0 0; }
+  to { background-position: 8px 0; }
+}
+
+@keyframes marchY {
+  from { background-position: 0 0, 100% 0; }
+  to { background-position: 0 8px, 100% 8px; }
+}
+
+@keyframes marchY_single {
+  from { background-position: 0 0; }
+  to { background-position: 0 8px; }
+}
+
+/* Merge connector needs both Y (for sides) and X (for bottom) */
+@keyframes marchMerge {
+  from { background-position: 0 0, 100% 0, 0 100%; }
+  to { background-position: 0 8px, 100% 8px, 8px 100%; }
+}
+
+.workflow-split.is-processing::before {
+  background-image: linear-gradient(90deg, white 50%, transparent 50%);
+  animation: marchX 1s linear infinite;
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.6));
+}
+
+.workflow-split.is-processing::after {
+  background-image: 
+    linear-gradient(180deg, white 50%, transparent 50%),
+    linear-gradient(180deg, white 50%, transparent 50%);
+  animation: marchY 1s linear infinite;
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.6));
+}
+
+.workflow-merge-connector.is-processing::before {
+  background-image: 
+    linear-gradient(180deg, white 50%, transparent 50%),
+    linear-gradient(180deg, white 50%, transparent 50%),
+    linear-gradient(90deg, white 50%, transparent 50%);
+  animation: marchMerge 1s linear infinite;
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.6));
+}
+
+.workflow-merge-connector.is-processing::after {
+  background-image: linear-gradient(180deg, white 50%, transparent 50%);
+  animation: marchY_single 1s linear infinite;
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.6));
 }
 
 /* Completed states */
-.workflow-split.completed::before,
-.workflow-split.completed::after,
-.workflow-merge-connector.completed::before,
+.workflow-split.completed::before {
+  background-image: linear-gradient(90deg, var(--ck-line-active) 50%, transparent 50%);
+}
+.workflow-split.completed::after {
+  background-image: 
+    linear-gradient(180deg, var(--ck-line-active) 50%, transparent 50%),
+    linear-gradient(180deg, var(--ck-line-active) 50%, transparent 50%);
+}
+.workflow-merge-connector.completed::before {
+  background-image: 
+    linear-gradient(180deg, var(--ck-line-active) 50%, transparent 50%),
+    linear-gradient(180deg, var(--ck-line-active) 50%, transparent 50%),
+    linear-gradient(90deg, var(--ck-line-active) 50%, transparent 50%);
+}
 .workflow-merge-connector.completed::after {
-  border-color: var(--ck-line-active);
+  background-image: linear-gradient(180deg, var(--ck-line-active) 50%, transparent 50%);
 }
 
 /* Green glow for TATR branch ONLY when processing */
 .tatr-branch.is-processing .workflow-node {
-  border-color: rgba(60, 255, 60, 0.4);
-  box-shadow: 0 0 6px 1px rgba(60, 255, 60, 0.15), inset 0 0 4px 0 rgba(60, 255, 60, 0.05);
-  animation: tatrPulse 2.5s infinite alternate ease-in-out;
+  border-color: rgba(60, 255, 60, 0.25);
+  box-shadow: 0 0 4px 0 rgba(60, 255, 60, 0.1);
+  animation: tatrPulse 3s infinite alternate ease-in-out;
 }
 
 .tatr-branch.is-processing .node-title,
 .tatr-branch.is-processing .node-subtitle,
 .tatr-branch.is-processing .node-icon-wrapper {
-  color: #3cff3c;
-  text-shadow: 0 0 4px rgba(60, 255, 60, 0.3);
+  color: #7dff7d;
+  text-shadow: 0 0 3px rgba(60, 255, 60, 0.2);
 }
 
 @keyframes tatrPulse {
-  0% { box-shadow: 0 0 4px 0 rgba(60, 255, 60, 0.1), inset 0 0 2px 0 rgba(60, 255, 60, 0.02); }
-  100% { box-shadow: 0 0 8px 1px rgba(60, 255, 60, 0.2), inset 0 0 6px 1px rgba(60, 255, 60, 0.08); }
+  0% { box-shadow: 0 0 2px 0 rgba(60, 255, 60, 0.05); }
+  100% { box-shadow: 0 0 6px 1px rgba(60, 255, 60, 0.15); }
 }
 
 /* Horizontal connection between VLM and TATR */
@@ -279,12 +372,15 @@
   top: 50%;
   left: calc(var(--ck-sp-2) * -1);
   width: var(--ck-sp-2);
-  border-top: 1px dashed var(--ck-line);
+  height: 1px;
+  background-image: linear-gradient(90deg, var(--ck-line) 50%, transparent 50%);
+  background-size: 8px 1px;
+  background-repeat: repeat-x;
   z-index: 1;
-  transition: border-color var(--ck-dur), box-shadow var(--ck-dur);
 }
 
 .tatr-branch.is-processing::before {
-  border-top: 1px dashed rgba(60, 255, 60, 0.5);
-  box-shadow: 0 -1px 3px rgba(60, 255, 60, 0.2);
+  background-image: linear-gradient(90deg, white 50%, transparent 50%);
+  animation: marchX 1s linear infinite;
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.6));
 }

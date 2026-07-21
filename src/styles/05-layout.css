@@ -104,15 +104,16 @@
 .system-stats {
   position: absolute;
   top: 0;
-  right: var(--ck-sp-6);
+  left: clamp(450px, 45%, 800px);
+  width: max-content;
   z-index: 10;
   font-family: var(--ck-font-mono);
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.8;
   color: var(--ck-text-mute);
   border: 1px dashed var(--ck-line);
   border-top: none;
-  padding: var(--ck-sp-4) var(--ck-sp-6);
+  padding: var(--ck-sp-6) var(--ck-sp-8);
   background: rgba(0, 0, 0, 0.7);
   backdrop-filter: blur(6px);
   transform-origin: top right;
@@ -121,19 +122,19 @@
 }
 
 .system-stats.is-open {
-  max-height: 200px;
+  max-height: 250px;
   opacity: 1;
-  padding: var(--ck-sp-4) var(--ck-sp-6);
+  padding: var(--ck-sp-6) var(--ck-sp-8);
 }
 
 .system-stats.is-closed {
   max-height: 0;
   opacity: 0;
-  padding: 0 var(--ck-sp-6);
+  padding: 0 var(--ck-sp-8);
 }
 
 .stats-header {
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: var(--ck-track-micro);
   text-transform: uppercase;
   color: var(--ck-text-ghost);
@@ -150,10 +151,10 @@
 }
 
 .stats-label {
-  width: 32px;
+  width: 36px;
   color: var(--ck-text-ghost);
   letter-spacing: 0.5px;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .stats-bar {
